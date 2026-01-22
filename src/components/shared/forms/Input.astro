@@ -1,0 +1,58 @@
+---
+const {
+    attributes: {
+        accept,
+        disabled,
+        id,
+        max,
+        maxlength,
+        min,
+        minlength,
+        name,
+        placeholder,
+        readonly,
+        required,
+        size = "col-span-12",
+        step,
+        type,
+        value,
+    },
+} = Astro.props;
+---
+
+{
+    type === "hidden" ? (
+        <input
+            {id}
+            {name}
+            {required}
+            {type}
+            {value}
+            x-model={Astro.props.attributes["x-model"]}
+        />
+    ) : (
+        <div class={size}>
+            <div class="mt-2">
+                <input
+                    class="w-full placeholder:text-xs xl:placeholder:text-base md:placeholder:text-xs p-2 2xl:h-auto xl:h-9 lg:h-8 sm:h-6 h-7 border border-gray-300 rounded-lg focus:ring-2 focus:ring-umanizales-verde-titulos"
+
+                    {accept}
+                    {disabled}
+                    {id}
+                    {max}
+                    {maxlength}
+                    {min}
+                    {minlength}
+                    {name}
+                    placeholder={`${placeholder}${required ? ' (*)' : ''}`}
+                    {readonly}
+                    {required}
+                    {step}
+                    {type}
+                    {value}
+                    x-model={Astro.props.attributes["x-model"]}
+                />
+            </div>
+        </div>
+    )
+}

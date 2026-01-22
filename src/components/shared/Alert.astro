@@ -1,0 +1,44 @@
+---
+import Button from "@components/shared/forms/Button.astro";
+import { Icon } from "astro-icon/components";
+---
+
+<div class="hidden relative transition-all z-50" id="alert" x-cloak>
+    <div class="bg-black bg-opacity-70 fixed inset-0 transition-all"></div>
+    <div class="fixed inset-0 overflow-y-auto w-screen z-40">
+        <div
+            class="flex items-center justify-center min-h-full p-4 text-center"
+        >
+            <div
+                class="bg-gray-200/70 backdrop-blur md:w-4/12 overflow-hidden p-4 relative rounded-md text-center w-11/12"
+            >
+                <div>
+                    <div
+                        class="w-12 h-12 rounded-full bg-green-100 dark:bg-green-900 p-2 flex items-center justify-center mx-auto mb-3.5"
+                    >
+                        <Icon class="w-8 h-8" name="shared/check" />
+                    </div>
+                    <div class="mt-4">
+                        <p
+                            class="text-base sm:text-lg text-umanizales-verde-titulos font-semibold"
+                            id="alert-message"
+                        >
+                        </p>
+                    </div>
+                </div>
+                <div>
+                    <div class="pt-4 sm:block">
+                        <Button
+                            attributes={{
+                                color: "bg-umanizales-verde-titulos focus:ring-umanizales-verde-titulos-hover hover:bg-umanizales-verde-titulos-hover hover:text-white shadow-umanizales-verde-titulos-hover text-white",
+                                id: "alert-button",
+                                title: "Aceptar",
+                                width: "px-8",
+                            }}
+                        />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

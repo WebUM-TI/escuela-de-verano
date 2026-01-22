@@ -1,16 +1,137 @@
 ---
+export const prerender = false;
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Banner from "@components/ui/Banner.astro";
+import SidebarFilters from "@components/filters/SidebarFilters.astro";
+import ProgramList from "@components/ui/ProgramList.astro";
+import { getData } from "@resources/index";
 
+const meta = {
+  title: "Oferta académica - Universidad de Manizales",
+  description: "Estudia en la UManizales",
+  keywords:
+    "Universidad de Manizales, educación superior, pregrados, posgrados, Colombia",
+  image: `${import.meta.env.APP_BASE_URL}/images/banner-section/institutional/banner.webp`,
+  url: `${import.meta.env.APP_BASE_URL}/`,
+};
+
+const endpoint = `${import.meta.env.API_URL}/portal/academic-offering/academic-program/`;
+const response = await getData({ url: endpoint });
+const { data: { data: NewProgram = [] } = {} } = response;
+
+const endpointCurrentPortal = `${import.meta.env.API_URL}/p/portal/academic-offering/program`;
+const responseCurrentPortal = await getData({ url: endpointCurrentPortal });
+const { data: CurrentProgram = [] } = responseCurrentPortal;
+
+const matchModalities = {
+  Pregrado: "Pregrados",
+  Posgrado: "Posgrados",
+  Especialización: "Especializaciones",
+  Maestría: "Maestrías",
+  Doctorado: "Doctorados",
+  Técnico: "Técnico",
+  Tecnología: "Tecnología",
+};
+
+function normalize(program, source) {
+  return {
+    ...program,
+    level_training:
+      matchModalities[program.level_training] || program.level_training,
+    source,
+    url:
+      source === "new"
+        ? `${program.slug}`
+        : `https://umanizales.edu.co/oferta-academica/${program.slug}`,
+    image:
+      source === "new"
+        // ? `${import.meta.env.API_URL}/${program.banner}`
+        ? `/images/banner-section/${program.slug}/banner.webp`
+        : program.image,
+  };
+}
+
+const mergedPrograms = [
+  ...NewProgram.filter((p) => p.status).map((p) => normalize(p, "new")),
+  ...CurrentProgram.filter((p) => {
+    const match = NewProgram.find((n) => n.slug === p.slug);
+    return !match || !match.status;
+  }).map((p) => normalize(p, "old")),
+];
+
+const customOrder = [
+  "Pregrados",
+  "Especializaciones",
+  "Maestrías",
+  "Doctorados",
+  "Técnico",
+  "Tecnología",
+];
+
+const orderedPrograms = mergedPrograms.sort((a, b) => {
+  const indexA = customOrder.indexOf(a.level_training);
+  const indexB = customOrder.indexOf(b.level_training);
+  if (indexA === indexB)
+    return a.program.localeCompare(b.program, "es", { sensitivity: "base" });
+  console.log("Index A ", indexA)
+  console.log("Index B ", indexB)
+  return indexA - indexB;
+});
+
+const filters = [
+  {
+    field: "level_training",
+    title: "Nivel de Formación",
+    options: [
+      "Pregrados",
+      "Especializaciones",
+      "Maestrías",
+      "Doctorados",
+      "Técnico",
+      "Tecnología",
+    ],
+    openDefault: true,
+    buttonDefault: "Todos",
+  },
+  {
+    field: "modality",
+    title: "Modalidad",
+    options: ["Presencial", "Virtual", "A Distancia"],
+    openDefault: false,
+    buttonDefault: "Todos",
+  },
+  {
+    field: "school",
+    title: "Facultad",
+    options: [
+      "Ciencias Contables, Económicas y Administrativas",
+      "Ciencias de la Salud",
+      "Ciencias e Ingeniería",
+      "Ciencias Sociales y Humanas",
+      "Ciencias Jurídicas",
+    ],
+    openDefault: false,
+    buttonDefault: "Todos",
+  },
+  // {
+  //   field: 'campus_location',
+  //   title: 'Lugar de oferta',
+  //   options: ['Manizales', 'Sabaneta', 'Villavicencio'],
+  //   openDefault: false,
+  //   buttonDefault: 'Todos'
+  // }
+];
+
+const serializedPrograms = JSON.stringify(orderedPrograms);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout meta={meta} title="Oferta Académica - Universidad de Manizales">
+  <Banner
+    title="Oferta Académica"
+    ,
+    subtitle="Descubre todas nuestras opciones educativas"
+  />
+  <SidebarFilters serializedPrograms={serializedPrograms} filters={filters}>
+    <ProgramList />
+  </SidebarFilters>
+</BaseLayout>

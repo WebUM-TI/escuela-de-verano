@@ -1,0 +1,558 @@
+---
+import { getData } from "@resources/index";
+import BannerProgram from "@components/program/BannerProgram.astro";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import DobleTitulacion from "@components/program/DoubleDegree.astro";
+import keyword_extractor from "keyword-extractor";
+import Presentation from "@components/program/Presentation.astro";
+import Profiles from "@components/program/Profiles.astro";
+import ProgramInfo from "@components/program/ProgamInfo.astro";
+import Teacher from "@components/program/Teacher.astro";
+import WhatsAppIcon from "@components/floating/WhatsAppIcon.astro";
+import WhyStudy from "@components/program/WhyStudy.astro";
+
+const { slug } = Astro.params;
+const { program } = Astro.props;
+
+export async function getStaticPaths() {
+  const endpoint = `${import.meta.env.API_URL}/portal/academic-offering/academic-program/`;
+  const response = await getData({ url: endpoint });
+  const { data: { data = [] } = {} } = response;
+
+  const activePrograms = data.filter((program: any) => program.status === true || program.status === "true");
+  // console.log("Programas activos:", activePrograms.map((p: any) => p.slug));
+
+  return activePrograms.map((program: any) => ({
+    params: { slug: program.slug },
+    props: { program },
+  }));
+}
+
+const data: any[] = [program];
+const status = 200;
+const nameProgram = data[0].program;
+const presentation = data[0].presentation;
+
+let bannerImage: string | null = null;
+
+if (status === 200 && data.length > 0) {
+  const programa = data[0];
+  if (programa.image) {
+    bannerImage = programa.image;
+  } else {
+    bannerImage = `/images/banner-section/${slug}/banner.webp`;
+    // bannerImage = `${import.meta.env.API_URL}/` + data[0].banner;
+  }
+}
+
+const keywords = presentation;
+
+const extraction_result = keyword_extractor.extract(keywords, {
+  language: "spanish",
+  remove_digits: true,
+  return_changed_case: true,
+  remove_duplicates: false,
+});
+
+const meta = {
+  title: `${nameProgram}- Universidad de Manizales`,
+  description: presentation ? presentation.slice(0, 160) + "..." : "",
+  keywords: `${[nameProgram, "Universidad de Manizales", ...extraction_result].join(", ")}`,
+  image: bannerImage
+    ? bannerImage
+    : `${import.meta.env.APP_BASE_URL}/images/banner-section/institutional/banner.webp`,
+  url: `${import.meta.env.APP_BASE_URL}/` + `${slug}`,
+};
+
+const dataComplementaryBySlug: Record<string, any> = {
+  "especializacion-en-gestion-de-la-innovacion": {
+    qualified_registry: "23640 del 05 de diciembre del 2023",
+    video: "wsyoB5JCv20",
+    brochure: `${import.meta.env.APP_BASE_URL}/documents/brochure/${slug}/brochure.pdf`,
+    curriculum: `${import.meta.env.APP_BASE_URL}/documents/pensum/${slug}/pensum.pdf`,
+    teachers: [
+      {
+        image: '/images/teacher/88739.webp',
+        nameTeacher: "Julián Andrés Torres Camacho",
+        // degree_obtained: "Contador Público",
+      },
+      {
+        image: '/images/teacher/carolina.webp',
+        nameTeacher: "Carolina Palacio Parra",
+        // degree_obtained: "Administrador de Empresas",
+      },
+      {
+        image: '/images/teacher/120360.webp',
+        nameTeacher: "Miguel Gomez Gomez",
+        // degree_obtained: "Contador Público",
+      },
+      {
+        image: '/images/teacher/119432.webp',
+        nameTeacher: "Juliana Ordoñez Buitrago",
+        // degree_obtained: "Administrador de Empresas",
+      },
+      {
+        image: '/images/teacher/58609.webp',
+        nameTeacher: "Daniel Vélez",
+        // degree_obtained: "Administrador de Empresas",
+      },
+    ],
+  },
+  "especializacion-en-gestion-de-la-innovacion-virtual": {
+    snies_id: "115977",
+    qualified_registry: "23640 del 05 de diciembre del 2023",
+    video: "U62JAXh-eZY",
+    brochure: `${import.meta.env.APP_BASE_URL}/documents/brochure/${slug}/brochure.pdf`,
+    curriculum: `${import.meta.env.APP_BASE_URL}/documents/pensum/${slug}/pensum.pdf`,
+    teachers: [
+      {
+        image: '/images/teacher/88739.webp',
+        nameTeacher: "Julián Andrés Torres Camacho",
+        // degree_obtained: "Contador Público",
+      },
+      {
+        image: '/images/teacher/carolina.webp',
+        nameTeacher: "Carolina Palacio Parra",
+        // degree_obtained: "Administrador de Empresas",
+      },
+      {
+        image: '/images/teacher/120360.webp',
+        nameTeacher: "Miguel Gomez Gomez",
+        // degree_obtained: "Contador Público",
+      },
+      {
+        image: '/images/teacher/119432.webp',
+        nameTeacher: "Juliana Ordoñez Buitrago",
+        // degree_obtained: "Administrador de Empresas",
+      },
+      {
+        image: '/images/teacher/58609.webp',
+        nameTeacher: "Daniel Vélez",
+        // degree_obtained: "Administrador de Empresas",
+      },
+    ],
+  },
+  "maestria-en-ecologia-politica": {
+    qualified_registry: "8881635 de 23 febrero 2024",
+    video: "MWi0A3_CG8I",
+    brochure: `${import.meta.env.APP_BASE_URL}/documents/brochure/${slug}/brochure.pdf`,
+    curriculum: `${import.meta.env.APP_BASE_URL}/documents/pensum/${slug}/pensum.pdf`,
+    teachers: [
+      {
+        image: '/images/teacher/1206.webp',
+        nameTeacher: "Carlos Alberto Dávila Cruz",
+        // degree_obtained: "Contador Público",
+      },
+      {
+        image: '/images/teacher/546.webp',
+        nameTeacher: "Carlos Humberto Gonzalez Escobar",
+        // degree_obtained: "Administrador de Empresas",
+      },
+      {
+        image: '/images/teacher/455.webp',
+        nameTeacher: "Juan Carlos Marín Sánchez",
+        // degree_obtained: "Administrador de Empresas",
+      },
+      {
+        image: '/images/teacher/28021_A.webp',
+        nameTeacher: "Gloria Yaneth Florez Perez",
+        // degree_obtained: "Administrador de Empresas",
+      }
+    ],
+  },
+  "maestria-en-ecologia-politica-virtual": {
+    snies_id: "116488",
+    qualified_registry: "1635 de 23 febrero 2024",
+    video: "z1_ve_iWeFA",
+    brochure: `${import.meta.env.APP_BASE_URL}/documents/brochure/${slug}/brochure.pdf`,
+    curriculum: `${import.meta.env.APP_BASE_URL}/documents/pensum/${slug}/pensum.pdf`,
+    teachers: [
+      {
+        image: '/images/teacher/1206.webp',
+        nameTeacher: "Carlos Alberto Dávila Cruz",
+        // degree_obtained: "Contador Público",
+      },
+      {
+        image: '/images/teacher/546.webp',
+        nameTeacher: "Carlos Humberto Gonzalez Escobar",
+        // degree_obtained: "Administrador de Empresas",
+      },
+      {
+        image: '/images/teacher/455.webp',
+        nameTeacher: "Juan Carlos Marín Sánchez",
+        // degree_obtained: "Administrador de Empresas",
+      },
+      {
+        image: '/images/teacher/28021_A.webp',
+        nameTeacher: "Gloria Yaneth Florez Perez",
+        // degree_obtained: "Administrador de Empresas",
+      }
+    ],
+  },
+  "economia-virtual": {
+    accredited_registry: "13935 30 de agosto de 2024",
+    qualified_registry: "13991 02 de agosto de 2021",
+    video: "xUnWyPfP8Uo",
+    brochure: `${import.meta.env.APP_BASE_URL}/documents/brochure/${slug}/brochure.pdf`,
+    curriculum: `${import.meta.env.APP_BASE_URL}/documents/pensum/${slug}/pensum.pdf`,
+    teachers: [
+      {
+        image: '/images/teacher/2297.webp',
+        nameTeacher: "Alejandro Barrera Escobar",
+        // degree_obtained: "Administrador de Empresas",
+      },
+      {
+        image: '/images/teacher/27043_C.webp',
+        nameTeacher: "Judith Estella Alzate Acevedo",
+        // degree_obtained: "Administrador de Empresas",
+      },
+      {
+        image: '/images/teacher/75278.webp',
+        nameTeacher: "Bilver Adrian Astorquiza Bustos",
+        // degree_obtained: "Administrador de Empresas",
+      },
+      {
+        image: '/images/teacher/27428.webp',
+        nameTeacher: "Natalia Mejía Franco",
+        // degree_obtained: "Administrador de Empresas",
+      },
+      {
+        image: '/images/teacher/339_A.webp',
+        nameTeacher: "Daniel Tabares Peralta",
+        // degree_obtained: "Administrador de Empresas",
+      },
+      {
+        image: '/images/teacher/2889.webp',
+        nameTeacher: "Juan Felipe Castellanos Martinez",
+        // degree_obtained: "Administrador de Empresas",
+      },
+      {
+        image: '/images/teacher/94022.webp',
+        nameTeacher: "Juan Manuel Aristizabal Tamayo",
+        // degree_obtained: "Administrador de Empresas",
+      },
+    ],
+  },
+  "maestria-en-economia-virtual": {
+    qualified_registry: "1636 del 23 de febrero del 2024",
+    video: "xUnWyPfP8Uo",
+    brochure: `${import.meta.env.APP_BASE_URL}/documents/brochure/${slug}/brochure.pdf`,
+    curriculum: `${import.meta.env.APP_BASE_URL}/documents/pensum/${slug}/pensum.pdf`,
+    teachers: [
+      {
+        image: '/images/teacher/2283_D.webp',
+        nameTeacher: "Carlos David Cardona Arenas",
+        // degree_obtained: "Administrador de Empresas",
+      },
+      {
+        image: '/images/teacher/25032_B.webp',
+        nameTeacher: "Rafael Gómez Gómez",
+        // degree_obtained: "Administrador de Empresas",
+      },
+      {
+        image: '/images/teacher/339_A.webp',
+        nameTeacher: "Daniel Tabares Peralta",
+        // degree_obtained: "Administrador de Empresas",
+      },
+      {
+        image: '/images/teacher/75278.webp',
+        nameTeacher: "Bilver Adrian Astorquiza Bustos",
+        // degree_obtained: "Administrador de Empresas",
+      },
+      {
+        image: '/images/teacher/11468.webp',
+        nameTeacher: "Juan Felipe Jaramillo Salazar",
+        // degree_obtained: "Administrador de Empresas",
+      },
+      {
+        image: '/images/teacher/37405.webp',
+        nameTeacher: "Daniel Osorio Barreto",
+        // degree_obtained: "Administrador de Empresas",
+      },
+      {
+        image: '/images/teacher/94022.webp',
+        nameTeacher: "Juan Manuel Aristizabal Tamayo",
+        // degree_obtained: "Administrador de Empresas",
+      },
+      {
+        image: '/images/teacher/2889.webp',
+        nameTeacher: "Juan Felipe Castellanos Martinez",
+        // degree_obtained: "Administrador de Empresas",
+      },
+    ],
+  },
+  "finanzas-y-negocios-internacionales-virtual": {
+    accredited_registry: "1636 del 23 de febrero del 2024",
+    qualified_registry: "13991 02 de agosto de 2021",
+    video: "xUnWyPfP8Uo",
+    brochure: `${import.meta.env.APP_BASE_URL}/documents/brochure/${slug}/brochure.pdf`,
+    curriculum: `${import.meta.env.APP_BASE_URL}/documents/pensum/${slug}/pensum.pdf`,
+    teachers: [
+      {
+        image: '/images/teacher/29607_A.webp',
+        nameTeacher: "Eliana Morales Zuluaga",
+        // degree_obtained: "Contador Público",
+      },
+      {
+        image: '/images/teacher/25032_B.webp',
+        nameTeacher: "Rafael Gómez Gómez",
+        // degree_obtained: "Administrador de Empresas",
+      },
+      {
+        image: '/images/teacher/9634.webp',
+        nameTeacher: "Jorge Eduardo Álzate Arbeláez",
+        // degree_obtained: "Administrador de Empresas",
+      },
+      {
+        image: '/images/teacher/27428.webp',
+        nameTeacher: "Natalia Mejía Franco",
+        // degree_obtained: "Administrador de Empresas",
+      },
+      {
+        image: '/images/teacher/75278.webp',
+        nameTeacher: "Bilver Adrian Astorquiza Bustos",
+        // degree_obtained: "Administrador de Empresas",
+      },
+      {
+        image: '/images/teacher/30891.webp',
+        nameTeacher: "Natalia Vargas Marín",
+        // degree_obtained: "Administrador de Empresas",
+      }
+    ],
+  },
+  "maestria-en-finanzas": {
+    qualified_registry: "19592 del 20 de octubre de 2020",
+    video: "xUnWyPfP8Uo",
+    brochure: `${import.meta.env.APP_BASE_URL}/documents/brochure/${slug}/brochure.pdf`,
+    curriculum: `${import.meta.env.APP_BASE_URL}/documents/pensum/${slug}/pensum.pdf`,
+    teachers: [
+      {
+        image: '/images/teacher/29607_A.webp',
+        nameTeacher: "Eliana Morales Zuluaga",
+        // degree_obtained: "Contador Público",
+      },
+      {
+        image: '/images/teacher/25032_B.webp',
+        nameTeacher: "Rafael Gómez Gómez",
+        // degree_obtained: "Administrador de Empresas",
+      },
+      {
+        image: '/images/teacher/30891.webp',
+        nameTeacher: "Natalia Vargas Marín",
+        // degree_obtained: "Administrador de Empresas",
+      },
+      {
+        image: '/images/teacher/114627.webp',
+        nameTeacher: "Diego Alejandro Blanco Gil",
+        // degree_obtained: "Administrador de Empresas",
+      },
+      {
+        image: '/images/teacher/9634.webp',
+        nameTeacher: "Jorge Eduardo Álzate Arbeláez",
+        // degree_obtained: "Administrador de Empresas",
+      },
+      {
+        image: '/images/teacher/2889.webp',
+        nameTeacher: "Juan Felipe Castellanos Martinez",
+        // degree_obtained: "Administrador de Empresas",
+      },
+    ],
+  },
+  "maestria-en-finanzas-virtual": {
+    qualified_registry: "19592 del 20 de octubre de 2020",
+    video: "xUnWyPfP8Uo",
+    brochure: `${import.meta.env.APP_BASE_URL}/documents/brochure/${slug}/brochure.pdf`,
+    curriculum: `${import.meta.env.APP_BASE_URL}/documents/pensum/${slug}/pensum.pdf`,
+    teachers: [
+      {
+        image: '/images/teacher/29607_A.webp',
+        nameTeacher: "Eliana Morales Zuluaga",
+        // degree_obtained: "Contador Público",
+      },
+      {
+        image: '/images/teacher/25032_B.webp',
+        nameTeacher: "Rafael Gómez Gómez",
+        // degree_obtained: "Administrador de Empresas",
+      },
+      {
+        image: '/images/teacher/30891.webp',
+        nameTeacher: "Natalia Vargas Marín",
+        // degree_obtained: "Administrador de Empresas",
+      },
+      {
+        image: '/images/teacher/114627.webp',
+        nameTeacher: "Diego Alejandro Blanco Gil",
+        // degree_obtained: "Administrador de Empresas",
+      },
+      {
+        image: '/images/teacher/9634.webp',
+        nameTeacher: "Jorge Eduardo Álzate Arbeláez",
+        // degree_obtained: "Administrador de Empresas",
+      },
+      {
+        image: '/images/teacher/2889.webp',
+        nameTeacher: "Juan Felipe Castellanos Martinez",
+        // degree_obtained: "Administrador de Empresas",
+      },
+    ],
+  },
+  "doctorado-en-psicologia": {
+    qualified_registry: "3220 del 02 de Marzo del 2021",
+    video: "xUnWyPfP8Uo",
+    brochure: `${import.meta.env.APP_BASE_URL}/documents/brochure/${slug}/brochure.pdf`,
+    curriculum: `${import.meta.env.APP_BASE_URL}/documents/pensum/${slug}/pensum.pdf`,
+    teachers: [
+      {
+        image: '/images/teacher/claudia-jurado-alvaran.webp',
+        nameTeacher: "Claudia Jurado Alvaran",
+        // degree_obtained: "Contador Público",
+      },
+      {
+        image: '/images/teacher/daniel-alfredo-landinez-martinez.webp',
+        nameTeacher: "Daniel Alfredo Landinez Martínez ",
+        // degree_obtained: "Contador Público",
+      },
+      {
+        image: '/images/teacher/paula-vanessa-sanchez-agudelo.webp',
+        nameTeacher: "Paula Vanessa Sánchez Agudelo",
+        // degree_obtained: "Contador Público",
+      },
+      {
+        image: '/images/teacher/jaime-alberto-restrepo-soto.webp',
+        nameTeacher: "Jaime Alberto Restrepo Soto",
+        // degree_obtained: "Contador Público",
+      },
+      {
+        image: '/images/teacher/german-guarin-jurado.webp',
+        nameTeacher: "German Guarín Jurado",
+        // degree_obtained: "Administrador de Empresas",
+      },
+      {
+        image: '/images/teacher/guillermo-orlando-sierra-sierra.webp',
+        nameTeacher: "Guillermo Orlando Sierra Sierra",
+        // degree_obtained: "Administrador de Empresas",
+      },
+      {
+        image: '/images/teacher/gonzalo-tamayo-giraldo.webp',
+        nameTeacher: "Gonzalo Tamayo Giraldo",
+        // degree_obtained: "Administrador de Empresas",
+      },
+    ],
+  },
+  "doctorado-formacion-en-diversidad": {
+    qualified_registry: "14701 del 1 de agosto del 2022",
+    video: "xUnWyPfP8Uo",
+    brochure: `${import.meta.env.APP_BASE_URL}/documents/brochure/${slug}/brochure.pdf`,
+    curriculum: `${import.meta.env.APP_BASE_URL}/documents/pensum/${slug}/pensum.pdf`,
+    teachers: [
+      {
+        image: '/images/teacher/aleidy-yohana-amorocho.webp',
+        nameTeacher: "Aleidy Yohana Amorocho",
+        // degree_obtained: "Contador Público",
+      },
+      {
+        image: '/images/teacher/jaime-alberto-restrepo-soto.webp',
+        nameTeacher: "Jaime Alberto Restrepo Soto",
+        // degree_obtained: "Contador Público",
+      },
+      {
+        image: '/images/teacher/german-guarin-jurado.webp',
+        nameTeacher: "German Guarín Jurado",
+        // degree_obtained: "Administrador de Empresas",
+      },
+      {
+        image: '/images/teacher/guillermo-orlando-sierra-sierra.webp',
+        nameTeacher: "Guillermo Orlando Sierra Sierra",
+        // degree_obtained: "Administrador de Empresas",
+      },
+      {
+        image: '/images/teacher/gonzalo-tamayo-giraldo.webp',
+        nameTeacher: "Gonzalo Tamayo Giraldo",
+        // degree_obtained: "Administrador de Empresas",
+      },
+      {
+        image: '/images/teacher/yiminson-riascos-torres.webp',
+        nameTeacher: "Yiminson Riascos Torres",
+        // degree_obtained: "Administrador de Empresas",
+      },
+    ],
+  },
+  "doctorado-formacion-en-diversidad-virtual": {
+    qualified_registry: "4792 del 15 de mayo de 2019",
+    video: "xUnWyPfP8Uo",
+    brochure: `${import.meta.env.APP_BASE_URL}/documents/brochure/${slug}/brochure.pdf`,
+    curriculum: `${import.meta.env.APP_BASE_URL}/documents/pensum/${slug}/pensum.pdf`,
+    teachers: [
+      {
+        image: '/images/teacher/aleidy-yohana-amorocho.webp',
+        nameTeacher: "Aleidy Yohana Amorocho",
+        // degree_obtained: "Contador Público",
+      },
+      {
+        image: '/images/teacher/jaime-alberto-restrepo-soto.webp',
+        nameTeacher: "Jaime Alberto Restrepo Soto",
+        // degree_obtained: "Contador Público",
+      },
+      {
+        image: '/images/teacher/german-guarin-jurado.webp',
+        nameTeacher: "German Guarín Jurado",
+        // degree_obtained: "Administrador de Empresas",
+      },
+      {
+        image: '/images/teacher/guillermo-orlando-sierra-sierra.webp',
+        nameTeacher: "Guillermo Orlando Sierra Sierra",
+        // degree_obtained: "Administrador de Empresas",
+      },
+      {
+        image: '/images/teacher/gonzalo-tamayo-giraldo.webp',
+        nameTeacher: "Gonzalo Tamayo Giraldo",
+        // degree_obtained: "Administrador de Empresas",
+      },
+      {
+        image: '/images/teacher/yiminson-riascos-torres.webp',
+        nameTeacher: "Yiminson Riascos Torres",
+        // degree_obtained: "Administrador de Empresas",
+      },
+    ],
+  },
+};
+
+const complementary = dataComplementaryBySlug[slug] || null;
+
+console.log("complementarios: ", complementary);
+
+const modality = data[0]?.modality;
+
+let whatsappLink = "probando";
+if (modality === "Presencial") {
+  whatsappLink = "https://wa.me/573117734152";
+} else if (modality === "Virtual") {
+  whatsappLink = "https://wa.me/573043770400";
+}
+---
+<BaseLayout meta={meta} title=`${nameProgram} | Universidad de Manizales`>
+  <div>
+    <BannerProgram
+      data={data}
+      status={status}
+      name={nameProgram}
+      bannerImage={bannerImage}
+      snies_id={complementary?.snies_id}
+      accredited_registry={complementary?.accredited_registry}
+      qualified_registry={complementary?.qualified_registry}
+    />
+    <Presentation
+      data={data}
+      status={status}
+      video={complementary?.video}
+      brochure={complementary?.brochure}
+      pensum={complementary?.pensum}
+    />
+    <ProgramInfo data={data} status={status} />
+    <WhyStudy data={data} status={status} />
+    <Profiles data={data} status={status} />
+    <DobleTitulacion data={data} status={status} />
+    <Teacher data={data} status={status} teachers={complementary.teachers} />
+  </div>
+  <WhatsAppIcon href={whatsappLink} />
+</BaseLayout>

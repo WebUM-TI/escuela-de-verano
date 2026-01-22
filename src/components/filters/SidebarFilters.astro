@@ -1,0 +1,131 @@
+---
+import FilterAccordion from "@components/filters/FilterAccordion.astro";
+import Spinner from "@components/shared/Spinner.astro";
+import { Icon } from "astro-icon/components";
+
+const { serializedPrograms, filters = [] } = Astro.props;
+
+const filterList = filters
+  .map((filter: any) => {
+    return `${filter.field}: ${JSON.stringify(filter.options || [])}`;
+  })
+  .join(",\n");
+
+const selectedFilters = filters
+  .map((filter: any) => {
+    return `selected_${filter.field}: ''`;
+  })
+  .join(",\n");
+
+const filterChecks = filters
+  .map((filter: any) => {
+    const selectedVar = `this.selected_${filter.field}`;
+    return `(${selectedVar} ? program["${filter.field}"] === ${selectedVar} : true)`;
+  })
+  .join("&&\n");
+---
+
+<div
+  id="results-container"
+  x-data={`{
+    loading: false,
+    sidebarOpen: false,
+    searchQuery: '',
+    ${filterList ? filterList + "," : ""}
+    ${selectedFilters ? selectedFilters + "," : ""}
+    newProgram: [],
+    removeAccents(str) { return str.normalize('NFD').replace(/[\\u0300-\\u036f]/g, ''); },
+    filteredPrograms() {
+      return this.newProgram.filter(program => {
+        const normalizedQuery = this.removeAccents(this.searchQuery.toLowerCase());
+        const normalizedProgram = this.removeAccents((program.program || '').toLowerCase());
+        const matchesText = normalizedProgram.includes(normalizedQuery);
+        return matchesText
+          && (
+            ${filterChecks || "true"}
+          );
+      });
+    },
+    init() {
+      try {
+        const parsed = JSON.parse(this.$el.dataset.newProgram || '[]');
+        this.newProgram = parsed.map(p => ({ ...p, level_training: (p.level_training || '') }));
+      } catch (e) { console.error('Error parsing programs:', e); this.newProgram = []; }
+    },
+    scrollToResults() {
+      const searchResults = document.getElementById('results-container'); if (searchResults) searchResults.scrollIntoView({ behavior: 'smooth' });
+    }
+  }`}
+  x-init="init()"
+  data-new-program={serializedPrograms}
+  class="flex py-8 sm:py-16 sm:px-8 lg:px-20 xl:px-10 md:mt-5"
+>
+  <div
+    x-show="sidebarOpen"
+    class="fixed inset-0 bg-black bg-opacity-50 z-10 transition-opacity"
+    @click="sidebarOpen = false"
+  >
+  </div>
+  <aside
+    x-show="sidebarOpen || window.innerWidth >= 768"
+    x-transition
+    x-cloak
+    class="fixed inset-y-0 left-0 z-50 w-3/4 bg-white shadow-md p-4 transform transition-transform duration-300 ease-in-out
+        -translate-x-full md:scrollbar-none
+        md:static md:translate-x-0 md:sticky md:top-20 md:h-[calc(100vh-5rem)] md:w-1/4 md:overflow-y-auto md:shadow-none"
+    :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
+  >
+    <button
+      class="md:hidden absolute top-4 right-4 text-gray-700"
+      @click="sidebarOpen = false"
+    >
+      ✕
+    </button>
+    <div class="mt-7 sm:mt-1">
+      <button
+        @click={`searchQuery=''; ${filters.map((filter: any) => `selected_${filter.field} = '';`).join("")}`}
+        class="flex justify-between items-center w-full px-1 py-2 bg-transparent text-gray-700 underline rounded-lg"
+      >
+        Limpiar filtros
+        <Icon class="w-4 h-4 text-gray-700" name="shared/trash" />
+      </button>
+    </div>
+    <div class="mb-6">
+      <input
+        type="text"
+        placeholder="Buscar programas académicos..."
+        x-model="searchQuery"
+        class="w-full px-4 py-2 text-[15px] sm:text-base border border-gray-700 rounded-lg focus:outline-none focus:ring focus:border-umanizales-verde-titulos"
+      />
+    </div>
+    {
+      filters.map((filter: any) => (
+        <FilterAccordion
+          title={filter.title}
+          buttonDefault={filter.buttonDefault || "Todos"}
+          items={filter.field}
+          onSelect={`selected_${filter.field}`}
+          openDefault={!!filter.openDefault}
+        />
+      ))
+    }
+  </aside>
+
+  <div class="flex-1 md:ml-1/4 px-4">
+    <template x-if="loading">
+      <Spinner />
+    </template>
+    <button
+      class="fixed left-0 top-1/2 transform -translate-y-1/2 bg-umanizales-verde-titulos h-16 text-white py-1 px-1.5 rounded-r-lg shadow-lg md:hidden z-10
+              flex flex-col items-center justify-center space-y-1"
+      @click="sidebarOpen = !sidebarOpen"
+    >
+      <Icon
+        class="w-7 h-7 bg-gray-600 rounded-full p-1 text-white"
+        name="shared/filter"
+      />
+      <span class="text-sm font-bold">Filtros</span>
+    </button>
+    <slot />
+  </div>
+</div>

@@ -1,0 +1,48 @@
+---
+import { Icon } from "astro-icon/components";
+---
+
+<div class="hidden sm:block text-left">
+  <ul class="pb-2 border-b border-white">
+    <li><span class="text-[18px] text-umanizales-texto-amarillo font-medium">Ubicación</span></li>
+    <li class="flex items-start space-x-4 mt-2">
+      <Icon class="w-5 h-5 p-0.5 rounded-full border" name="shared/location" />
+      <p class="text-[17px] -mt-2">Manizales, Colombia. <br> Cra. 9 # 19-03</p>
+    </li>
+
+    <li><span class="text-[18px] text-umanizales-texto-amarillo font-medium mt-3">Información de contacto</span></li>
+    <li class="flex items-center space-x-4 mt-2">
+      <Icon class="w-5 h-5 p-0.5 rounded-full border" name="shared/phone" />
+      <p class="text-[17px]">+57 606 887 96 80</p>
+    </li>
+
+    <li class="flex items-center space-x-4 mt-2">
+      <Icon class="w-5 h-5 p-0.5 rounded-full border" name="shared/mail" />
+      <p class="text-[17px] break-all w-full">
+        <a href="https://agis.umanizales.edu.co/p/portal/contact">Contáctanos</a>
+      </p>
+    </li>
+
+    <li class="flex items-center space-x-4 mt-2">
+      <Icon class="w-5 h-5 p-0.5 rounded-full border" name="shared/directory" />
+      <p class="text-[17px]">
+        <a href="https://umanizales.edu.co/directorio-institucional">Directorio</a>
+      </p>
+    </li>
+  </ul>
+
+  <div class="flex mt-5 space-x-1 justify-center items-center">
+    <a href="https://www.facebook.com/umanizales/" class="text-white"><Icon class="w-8 h-8 p-1" name="shared/facebook" /></a>
+    <a href="https://x.com/umanizales" class="text-white"><Icon class="w-8 h-8 p-1" name="shared/twitter" /></a>
+    <a href="http://instagram.com/umanizales" class="text-white"><Icon class="w-8 h-8 p-1" name="shared/instagram" /></a>
+    <a href="https://co.linkedin.com/school/universidad-de-manizales/" class="text-white"><Icon class="w-8 h-8 p-1" name="shared/linkedin" /></a>
+    <a href="https://www.tiktok.com/@umanizales?lang=es" class="text-white"><Icon class="w-8 h-8 p-1" name="shared/tiktok" /></a>
+    <a href="https://www.youtube.com/channel/UCBvdS_1CLDH4Jt5dTIEYKOg/videos" class="text-white"><Icon class="w-8 h-8 p-1" name="shared/youtube" /></a>
+  </div>
+
+  <ul class="relative mt-4">
+    <li class="flex items-center"><span class="w-2 h-2 bg-gray-300 rounded-full mr-4"></span><a href="mailto:notificaciones@umanizales.edu.co">Notificaciones judiciales</a></li>
+    <li class="flex items-center"><span class="w-2 h-2 bg-gray-300 rounded-full mr-4"></span><a href="https://umanizales.edu.co/reserva-de-espacios">Reserva de espacios</a></li>
+    <li class="flex items-center"><span class="w-2 h-2 bg-gray-300 rounded-full mr-4"></span><a href="https://umanizales.edu.co/peticiones-quejas-reclamos-sugerencias-y-felicitaciones-pqrsf">PQRSF</a></li>
+  </ul>
+</div>

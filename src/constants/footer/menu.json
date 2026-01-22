@@ -1,0 +1,25 @@
+{
+  "medios": [
+    { "label": "UMedia", "url": "https://umanizales.edu.co/umedia" },
+    { "label": "Canal UM", "url": "https://www.youtube.com/channel/UCBvdS_1CLDH4Jt5dTIEYKOg" },
+    { "label": "UMFM Radio", "url": "http://umfm.com.co/" },
+    { "label": "Revistas", "url": "https://umanizales.edu.co/investigaciones-y-posgrados/revistas" },
+    { "label": "Podcast", "url": "https://umanizales.edu.co/podcasts" }
+  ],
+  "estudiar": [
+    { "label": "Pregrados", "url": "#" },
+    { "label": "Especializaciones", "url": "#" },
+    { "label": "Maestrías", "url": "#" },
+    { "label": "Doctorados", "url": "#" },
+    { "label": "Educación Continuada", "url": "#" },
+    { "label": "Video institucional", "url": "#" },
+    { "label": "Universidad en el Campo", "url": "#" }
+  ],
+  "normativas": [
+    { "label": "Transparencia y acceso a la información pública", "url": "https://umanizales.edu.co/transparencia-y-acceso-informacion-publica-0" },
+    { "label": "Reglamentos", "url": "https://umanizales.edu.co/reglamentos" },
+    { "label": "Resoluciones", "url": "https://umanizales.edu.co/resoluciones" },
+    { "label": "Acuerdos", "url": "https://umanizales.edu.co/acuerdos" },
+    { "label": "Gestión integral", "url": "https://umanizales.edu.co/gestion-integral" }
+  ]
+}

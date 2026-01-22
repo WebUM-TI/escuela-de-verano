@@ -1,0 +1,45 @@
+---
+import Input from "@components/shared/forms/Input.astro";
+---
+<div class="space-y-2">
+    <Input
+        attributes={{
+        placeholder: "Nombre completo",
+        maxlength: 500,
+        size: "col-span-12 md:col-span-6",
+        type: "text",
+        required: true,
+        }}
+    />
+    <Input
+        attributes={{
+        placeholder: "Documento de identificación",
+        maxlength: 500,
+        name: "id_documento",
+        size: "col-span-12 md:col-span-6",
+        type: "number",
+        required: true,
+        }}
+    />
+    <Input
+        attributes={{
+        placeholder: "Correo electrónico",
+        maxlength: 500,
+        name: "id_correo",
+        size: "col-span-12 md:col-span-6",
+        type: "email",
+        required: true,
+        }}
+    />
+    <Input
+        attributes={{
+        placeholder: "Celular",
+        maxlength: 500,
+        size: "col-span-12 md:col-span-6",
+        type: "number",
+        required: true,
+        }}
+    />
+
+    <input type="hidden" name="id_aplicacion" value="2" />
+</div>

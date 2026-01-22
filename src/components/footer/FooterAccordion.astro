@@ -1,0 +1,32 @@
+---
+import { Icon } from "astro-icon/components";
+interface Props {
+  title: string;
+  items: { label: string; url: string }[];
+}
+const { title, items } = Astro.props;
+---
+
+<div x-data="{ open: false }" class="border-b border-white">
+  <button @click="open = !open" class="w-full text-left py-2 flex justify-between items-center text-white">
+    <span class="text-xl font-semibold">{title}</span>
+    <div class="flex items-center justify-center w-6 h-6 bg-gray-400 rounded-full">
+      <Icon name="shared/chevron-down" class="w-5 h-5 transform text-white" :class="{ 'rotate-180': open }" />
+    </div>
+  </button>
+
+  <div x-show="open" x-transition:enter="transition-all duration-300 ease-out" class="w-full">
+    <hr class="mt-2 w-28 border-white border-t" />
+  </div>
+
+  <div x-show="open" class="text-white" x-cloak>
+    <ul class="relative py-4 ml-3">
+      {items.map(item => (
+        <li class="flex items-center">
+          <span class="w-2 h-2 bg-gray-300 rounded-full mr-4"></span>
+          <a href={item.url}>{item.label}</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>

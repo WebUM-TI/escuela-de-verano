@@ -1,0 +1,62 @@
+---
+import { Icon } from "astro-icon/components";
+
+const {
+    attributes: {
+        classList,
+        color = "bg-umanizales-verde-titulos hover:bg-umanizales-verde-titulos-hover sm:bg-gray-400 sm:hover:bg-gray-500 text-white sm:text-white",
+        icon,
+        height = "h-10 sm:h-5 md:h-auto",
+        hideTitle,
+        href,
+        id,
+        rounded = "full",
+        target,
+        title,
+        type = "button",
+        width = "w-full",
+    },
+} = Astro.props;
+---
+
+{
+    type === "anchor" ? (
+        <a
+            class={`${classList ? classList : ""} ${color} focus:outline-none focus:ring-2 font-semibold ${height} inline-flex items-center leading-6 rounded-${rounded} shadow-md text-sm transition-all ${width}`}
+            {href}
+            {id}
+            {target}
+            :href={Astro.props.attributes[":href"]}
+        >
+            <span class={hideTitle ? "hidden md:inline" : ""}>{title}</span>{" "}
+            {icon ? (
+                title?.length ? (
+                    <Icon class="h-5 ml-2 w-5" name={icon} size={20} />
+                ) : (
+                    <Icon class="h-5 w-5" name={icon} size={20} />
+                )
+            ) : (
+                ""
+            )}
+        </a>
+    ) : (
+        <button
+            class={`${classList ? classList : ""} ${color} mt-2 sm:mt-0 ${height} sm:text-[10px] md:text-[12px] xl:text-base 2xl:text-[18px] font-bold sm:font-medium rounded-${rounded} md:py-2 md:px-4 sm:py-1 sm:px-2 ${width}`}
+            {id}
+            {type}
+            @click={Astro.props.attributes["@click"]}
+            @click.prevent={Astro.props.attributes["@click.prevent"]}
+        >
+            <span class={hideTitle ? "hidden md:inline" : ""}>{title}</span>{" "}
+            {/* {icon ? (
+                title?.length ? (
+                    <Icon class="h-5 ml-2 w-5" name={icon} size={20} />
+                ) : (
+                    <Icon class="h-5 w-5" name={icon} size={20} />
+                )
+            ) : (
+                ""
+            )} */}
+        </button>
+    )
+}

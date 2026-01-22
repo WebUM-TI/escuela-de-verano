@@ -1,0 +1,52 @@
+---
+import { Icon } from "astro-icon/components";
+
+const {
+	videoId,
+	autoplay = true,
+	mute = false,
+	loop = false,
+	title = "UManizales - YouTube video player",
+} = Astro.props;
+
+const thumbnailUrl = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
+const embedUrl = `https://www.youtube.com/embed/${videoId}?autoplay=${
+	autoplay ? 1 : 0
+}&mute=${mute ? 1 : 0}&loop=${loop ? 1 : 0}&playlist=${
+	loop ? videoId : ""
+}&controls=0&modestbranding=1&rel=0&showinfo=0`;
+---
+
+<div
+	x-data="{ playing: false }"
+	class="relative w-full max-w-7xl mx-auto overflow-hidden rounded-2xl shadow-lg"
+	style="aspect-ratio: 16 / 9;"
+>
+	<template x-if="!playing">
+		<div
+			class="absolute inset-0 cursor-pointer group"
+			style={`background-image: url('${thumbnailUrl}'); background-size: cover; background-position: center;`}
+			@click="playing = true"
+		>
+			<div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition duration-300"></div>
+			<div class="absolute inset-0 flex items-center justify-center">
+				<button
+					type="button"
+					class="flex items-center justify-center rounded-full w-16 h-16 bg-umanizales-verde-titulos hover:bg-umanizales-verde-titulos/90 transition"
+				>
+					<Icon class="w-8 h-8 text-white" name="shared/play" />
+				</button>
+			</div>
+		</div>
+	</template>
+
+	<template x-if="playing">
+		<iframe
+			class="absolute inset-0 w-full h-full rounded-2xl"
+			src={embedUrl}
+			title={title}
+			allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+			allowfullscreen
+		></iframe>
+	</template>
+</div>

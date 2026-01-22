@@ -1,0 +1,20 @@
+---
+interface Props {
+  title: string;
+  items: { label: string; url: string }[];
+}
+const { title, items } = Astro.props;
+---
+
+<div class="hidden sm:block pb-3 text-left">
+  <h3 class="text-xl font-semibold">{title}</h3>
+  <ul class="relative mt-4">
+    {items.map(item => (
+      <li class="flex items-center">
+        <span class="w-2 h-2 bg-gray-300 rounded-full mr-4"></span>
+        <a href={item.url}>{item.label}</a>
+      </li>
+    ))}
+    <div class="absolute left-[0.20rem] -top-2 w-px h-full bg-gray-300"></div>
+  </ul>
+</div>

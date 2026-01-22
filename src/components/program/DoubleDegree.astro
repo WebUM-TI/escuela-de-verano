@@ -1,0 +1,102 @@
+---
+const { data = [], status } = Astro.props;
+---
+<section class="relative w-full h-auto 
+                -mt-2 sm:-mt-0 
+                2xl:px-36 xl:px-16 lg:px-12 md:px-10 px-7"
+x-cloak>
+    <div class="absolute inset-0 bg-contain bg-no-repeat bg-center opacity-50"
+        style={`background-image: url('${import.meta.env.APP_BASE_URL}/images/program-section/lineas-negras.webp')`}>
+    </div>
+    <!-- <div class="relative mx-auto items-start h-full px-10 2xl:px-32"> -->    
+    {
+        status === 200 && data?.length
+            ? data.map(
+                ({
+                    requirement,
+                    aimed_at,
+                    intent_training
+                }) => (
+                    <div class="relative mx-auto items-start h-full">
+                        <div class="flex flex-wrap flex-col-reverse md:flex-row items-center mt-0 sm:-mt-24">
+                            <!-- Columna con pestañas -->
+                            <div class="w-full md:w-8/12 mt-5 sm:mt-12 text-center md:text-left">
+                                <h1 class="text-center sm:text-left text-4xl md:text-3xl lg:text-5xl font-bold text-umanizales-verde-titulos mb-2">Propósito de formación</h1>
+                                <!-- Línea divisora -->
+                                <div class="flex xl:w-[1026px] 2xl:w-[1246px] mx-auto sm:mx-0 mb-6 relative z-20">
+                                    <!-- Parte verde (90%) -->
+                                    <div class="bg-umanizales-verde-titulos h-0.5" style="width: 85%;"></div>
+                                    <!-- Parte blanca (10%) -->
+                                    <div class="bg-white h-0.5" style="width: 15%;"></div>
+                                </div>
+                                
+                                <div class="md:text-[12px] lg:text-lg">                    
+                                    <div class="text-justify">
+                                        {`${intent_training}`}
+                                    </div>  
+                                </div>
+                            </div>
+                            <!-- Columna con la imagen -->
+                            <div class="w-full md:w-4/12 flex items-center justify-center mb-8 md:mb-0 mt-10 sm:mt-20">
+                                <div class="rounded-2xl w-4/5 h-[35vh] md:h-[27vh] lg:h-[55vh] xl:h-[65vh] 2xl:h-[45vh] bg-cover bg-center"
+                                    style={`background-image: url('${import.meta.env.APP_BASE_URL}/images/program-section/doble-titulacion.webp')`}>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex flex-wrap flex-col-reverse md:flex-row items-center mt-0">
+                            <!-- Columna con la imagen -->
+                            <div class="w-full md:w-4/12 flex items-center justify-center mb-8 md:mb-0 mt-10 sm:mt-20 order-2 sm:order-none">
+                                <div class="rounded-2xl w-4/5 h-[35vh] md:h-[27vh] lg:h-[55vh] xl:h-[65vh] 2xl:h-[45vh] bg-cover bg-center"
+                                    style={`background-image: url('${import.meta.env.APP_BASE_URL}/images/program-section/dirigido.webp')`}>
+                                </div>
+                            </div>
+                            <!-- Columna con pestañas -->
+                            <div class="w-full md:w-8/12 mt-5 text-center md:text-left">
+                                <h1 class="text-center sm:text-left text-4xl md:text-3xl lg:text-5xl font-bold text-umanizales-verde-titulos mb-2">Dirigido a quien</h1>   
+                                <!-- Línea divisora -->
+                                <div class="flex w-full mb-6 relative z-20 xl:-ml-[182px] 2xl:-ml-[220px]">
+                                    <!-- Parte blanca (10%) -->
+                                    <div class="bg-white h-0.5" style="width: 15%;"></div>
+                                    <!-- Parte verde (90%) -->
+                                    <div class="bg-umanizales-verde-titulos h-0.5" style="width: 85%;"></div>
+                                </div>
+                                <div class="md:text-[12px] lg:text-lg">                    
+                                    <div class="text-justify">
+                                        {`${aimed_at}`}
+                                    </div>  
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap flex-col-reverse md:flex-row items-center mt-0 sm:-mt-24">
+                            <!-- Columna con pestañas -->
+                            <div class="w-full md:w-8/12 mt-5 sm:mt-12 text-center md:text-left">
+                                <h1 class="text-center sm:text-left text-4xl md:text-3xl lg:text-5xl font-bold text-umanizales-verde-titulos mb-2">Requisitos</h1>
+                                <!-- Línea divisora -->
+                                <div class="flex xl:w-[1026px] 2xl:w-[1246px] mx-auto sm:mx-0 mb-6 relative z-20">
+                                    <!-- Parte verde (90%) -->
+                                    <div class="bg-umanizales-verde-titulos h-0.5" style="width: 85%;"></div>
+                                    <!-- Parte blanca (10%) -->
+                                    <div class="bg-white h-0.5" style="width: 15%;"></div>
+                                </div>
+                                
+                                <div class="md:text-[12px] lg:text-lg">                    
+                                    <div class="text-justify">
+                                        {`${requirement}`}
+                                    </div>  
+                                </div>
+                            </div>
+                            <!-- Columna con la imagen -->
+                            <div class="w-full md:w-4/12 flex items-center justify-center mb-8 md:mb-0 mt-10 sm:mt-20">
+                                <div class="rounded-2xl w-4/5 h-[35vh] md:h-[27vh] lg:h-[55vh] xl:h-[65vh] 2xl:h-[45vh] bg-cover bg-center"
+                                    style={`background-image: url('${import.meta.env.APP_BASE_URL}/images/program-section/requisitos.webp')`}>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                ),
+            )
+            : ""
+    }
+
+</section>

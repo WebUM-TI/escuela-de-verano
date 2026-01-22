@@ -1,0 +1,78 @@
+---
+import Image from "@components/ui/Image.astro";
+
+const {
+    title = "Oferta Académica",
+    subtitle = "Descubre todas nuestras opciones educativas",
+    image = "/images/banner-section/institutional/banner.webp",
+} = Astro.props;
+---
+
+<section class="relative w-full">
+    <Image
+        src={image}
+        alt="Banner Background"
+        class="w-full h-[43.5vh] sm:h-[auto] object-cover"
+    />
+
+    <Image
+        src="/images/banner-section/institutional/background-wave-shape.webp"
+        alt="Background Wave Shape"
+        class="absolute top-0 left-0 w-full h-auto z-10 mix-blend-multiply hidden sm:block"
+    />
+    <Image
+        src="/images/banner-section/institutional/mobile-background-wave-shape.webp"
+        alt="Background Wave Shape - Mobile"
+        class="absolute top-0 left-0 w-full h-auto z-10 mix-blend-multiply block sm:hidden"
+    />
+    <Image
+        src="/images/banner-section/institutional/wave-shape.webp"
+        alt="Footer Wave Shape"
+        class="absolute bottom-0 left-0 w-full h-auto z-10 hidden sm:block"
+    />
+    <Image
+        src="/images/banner-section/institutional/mobile-wave-shape.webp"
+        alt="Footer Wave Shape - Mobile"
+        class="absolute bottom-0 left-0 h-auto -mt-20 block md:hidden w-full z-10 translate-y-4"
+    />
+
+    <div
+        class="absolute inset-0 flex items-start z-20 pt-16 md:pt-14 lg:pt-10 xl:pt-28 2xl:pt-60"
+    >
+        <div
+            class="relative z-20 grid grid-cols-1 md:grid-cols-[4fr_2fr] w-full px-6 sm:px-12 lg:px-20 gap-8 md:translate-y-6 lg:translate-y-14"
+        >
+            <div class="flex flex-col justify-center text-white">
+                <div>
+                    {
+                        title && (
+                            <h1
+                                class={`font-bold pr-10 leading-7 sm:leading-8 md:leading-10 drop-shadow-[0_0_2px_black] mt-24 sm:mt-0
+                      ${
+                          title.length > 45
+                              ? "text-2xl sm:text-3xl md:text-2xl lg:text-3xl xl:text-5xl 2xl:text-6xl"
+                              : "text-3xl sm:text-2xl md:text-3xl lg:text-5xl xl:text-6xl 2xl:text-7xl"
+                      } `}
+                            >
+                                {title}
+                            </h1>
+                        )
+                    }
+                </div>
+
+                <div>
+                    {
+                        subtitle && (
+                            <div class="col-span-1 sm:col-span-3">
+                                <h3 class="text-[13px] sm:text-2xl text-white font-bold">
+                                    {subtitle}
+                                </h3>
+                            </div>
+                        )
+                    }
+                </div>
+            </div>
+            <slot />
+        </div>
+    </div>
+</section>

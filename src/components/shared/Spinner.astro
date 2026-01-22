@@ -1,0 +1,70 @@
+---
+
+---
+
+<div
+  x-data="{
+      onCardClick(event, slug) {
+    // Si no es MouseEvent (por seguridad), permitimos el comportamiento por defecto
+    if (typeof event !== 'object' || !('button' in event)) return true;
+
+    // Si no es left-click o se usaron modificadores (ctrl/meta/shift/alt), permitimos el comportamiento por defecto
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+      return true;
+    }
+
+    // Evitamos la navegación por defecto para poder mostrar spinner
+    event.preventDefault();
+
+    // Activamos spinner
+    this.loading = true;
+
+    // Redirigimos (pequeño retardo para que el spinner se muestre)
+    setTimeout(() => {
+      // usa assign para comportamiento de navegación estándar
+      window.location.assign('/' + slug);
+    }, 50);
+
+    return false;
+  },
+  init() {
+  window.addEventListener('pageshow', () => { this.loading = false; });
+
+    // popstate: back/forward
+    window.addEventListener('popstate', () => { this.loading = false; });
+
+    // visibilitychange: por si la pestaña se oculta/visibiliza
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') this.loading = false;
+    });
+}
+    }"
+  x-show="loading"
+  id="spinner"
+  @click.self="loading = false"
+  class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm"
+  x-transition.opacity
+>
+  <div class="flex flex-col items-center">
+    <svg
+      class="animate-spin h-10 w-10 text-white"
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      viewBox="0 0 24 24"
+    >
+      <circle
+        class="opacity-25"
+        cx="12"
+        cy="12"
+        r="10"
+        stroke="currentColor"
+        stroke-width="4"></circle>
+      <path
+        class="opacity-75"
+        fill="currentColor"
+        d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+    </svg>
+
+    <span class="mt-4 text-white text-lg font-medium">Cargando...</span>
+  </div>
+</div>

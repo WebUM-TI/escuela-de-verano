@@ -1,0 +1,91 @@
+---
+import { Icon } from "astro-icon/components";
+import Button from "@components/shared/forms/Button.astro";
+import CandidateForm from "@components/shared/forms/CandidateForm.astro";
+import MoreRequestForm from "@components/shared/forms/MoreRequestForm.astro";
+import OfferForm from "@components/shared/forms/OfferForm.astro";
+
+const { program, school, modality } = Astro.props;
+const endpoint = `${import.meta.env.API_URL}/portal/contact/more-information-request`;
+const vinculacion = "https://sigum.umanizales.edu.co/vinculacion/view/preinscripcion/formularioPreinscripcion.xhtml";
+---
+
+<div x-data="{ tab: 'inscribete', name: '', identification: '', email: '', phone: '', }" 
+  class="w-full bg-gray-200/70 backdrop-blur rounded-lg" x-cloak>
+  <div class="flex">
+    <button
+      @click="tab = 'inscribete'"
+      :class="tab === 'inscribete' ? ' text-umanizales-verde-titulos' : 'bg-umanizales-verde-titulos backdrop-blur text-white'"
+      class="flex-1 py-2 px-4 text-center text-sm md:text-xs xl:text-base font-semibold transition-colors rounded-tl-lg"
+    >
+      Inscríbete
+    </button>
+    <button
+      @click="tab = 'mas_info'"
+      :class="tab === 'mas_info' ? ' text-umanizales-verde-titulos' : 'bg-umanizales-verde-titulos backdrop-blur text-white'"
+      class="flex-1 py-2 px-4 text-center text-sm md:text-xs xl:text-base font-semibold transition-colors rounded-tr-lg"
+    >
+      Más información
+    </button>
+  </div>
+
+  <div class="mt-0">
+    <div
+      x-show="tab === 'inscribete'"
+      x-cloak
+      class="p-6  text-umanizales-verde-titulos rounded-b-lg"
+    >
+      <Icon
+        class="m-auto text-white sm:text-umanizales-verde-titulos text-2xl 2xl:w-18 2xl:h-18 xl:w-14 xl:h-14 hidden xl:block"
+        name="shared/user"
+      />
+      <h2
+        class="2xl:text-2xl xl:text-xl sm:text-[12px] md:text-base text-center font-semibold text-umanizales-verde-titulos uppercase"
+      >
+        Inscríbete en este programa
+      </h2>
+      <p
+        class="2xl:text-xl md:text-[12px] lg:text-base sm:text-[10px] text-center text-umanizales-verde-titulos"
+      >
+        Llena el formulario
+      </p>
+      <form action={vinculacion} method="GET">
+        <CandidateForm />
+        <div class="mt-3">
+            <Button
+                attributes={{
+                  target: "_blank",
+                  rel: "noopener",
+                  title: "Enviar",
+                  type: "submit",
+                }}
+            />
+        </div>
+      </form>
+    </div>
+
+    <div
+      x-show="tab === 'mas_info'"
+      x-cloak
+      class="p-6  text-gray-900 rounded-b-lg"
+    > 
+      <Icon
+        class="m-auto text-white sm:text-umanizales-verde-titulos text-2xl 2xl:w-18 2xl:h-18 xl:w-14 xl:h-14 hidden xl:block"
+        name="shared/info"
+      />
+      <h2
+        class="2xl:text-2xl xl:text-xl sm:text-[12px] md:text-base text-center font-semibold text-umanizales-verde-titulos uppercase"
+      >
+        Solicita más información
+      </h2>
+      <p
+        class="2xl:text-xl md:text-[12px] lg:text-base sm:text-[10px] text-center text-umanizales-verde-titulos"
+      >
+        Llena el formulario
+      </p>
+      <OfferForm endpoint={endpoint}>
+        <MoreRequestForm program={program} school={school} modality={modality} />
+      </OfferForm>
+    </div>
+  </div>
+</div>

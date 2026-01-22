@@ -1,0 +1,45 @@
+---
+interface MetaProps {
+    title?: string;
+    description?: string;
+    keywords?: string;
+    image?: string;
+    url?: string;
+}
+
+const {
+    title = "Universidad de Manizales",
+    description = "Portal oficial de la Universidad de Manizales. Información académica, programas, noticias y eventos.",
+    keywords = "Universidad de Manizales, educación superior, pregrados, posgrados, Colombia",
+    image = `${import.meta.env.APP_BASE_URL}` + "/images/logos/umanizales.png",
+    url = `${import.meta.env.APP_BASE_URL}`,
+} = Astro.props as MetaProps;
+
+---
+
+<meta charset="UTF-8" />
+<meta name="geo.region" content="CO" />
+<meta name="geo.placename" content="Manizales" />
+<link rel="canonical" href={url} />
+<link rel="shortlink" href={url} />
+<meta content="initial-scale=1.0, width=device-width" name="viewport" />
+<meta name="description" content={description} />
+<meta name="keywords" content={keywords} />
+<meta name="author" content={title} />
+<meta name="copyright" content={title} />
+<meta name="robots" content="index, follow" />
+
+<!-- Open Graph -->
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={image} />
+<meta property="og:url" content={url} />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={title} />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={image} />
+<meta name="twitter:site" content="@umanizales" />

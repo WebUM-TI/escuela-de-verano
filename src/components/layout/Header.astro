@@ -1,0 +1,20 @@
+---
+import HeaderLogo from "@components/header/HeaderLogo.astro";
+import HeaderNav from "@components/header/HeaderNav.astro";
+import HeaderNavSecondary from "@components/header/HeaderNavSecondary.astro";
+import HeaderMobile from "@components/header/HeaderMobile.astro";
+import headerData from "@constants/header/menu.json";
+
+const { logo, mainNav, secondaryNav } = headerData;
+---
+<header
+  x-cloak
+  x-data="{ open: false }"
+  class="w-full h-auto items-center grid md:grid-cols-[90px_1fr] lg:grid-cols-[200px_1fr] absolute top-0 left-0 z-50"
+  x-bind:class="open ? 'bg-umanizales-verde-titulos' : 'bg-transparent'"
+>
+  <HeaderLogo {logo} />
+  <HeaderNav {mainNav} />
+  <HeaderNavSecondary {secondaryNav} />
+  <HeaderMobile {mainNav} {secondaryNav} />
+</header>

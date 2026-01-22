@@ -1,0 +1,7 @@
+---
+const { src, alt = "", class: className = "" } = Astro.props;
+const baseUrl = import.meta.env.APP_BASE_URL || "";
+const imageUrl = `${baseUrl.replace(/\/$/, "")}${src.startsWith("/") ? src : "/" + src}`;
+---
+
+<img src={imageUrl} alt={alt} class={className} loading="lazy" />

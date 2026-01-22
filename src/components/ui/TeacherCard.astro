@@ -1,0 +1,21 @@
+---
+import Image from "@components/ui/Image.astro";
+
+const { src, nameTeacher, degreeObtained } = Astro.props;
+---
+
+<div
+    class="relative bg-umanizales-fondo-foto-profesor rounded-lg overflow-hidden shadow-lg md:h-[200px] lg:h-[300px]"
+>
+    <Image src={src} alt={nameTeacher} class="w-full h-auto" />
+    <div
+        class="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-black to-transparent flex flex-col justify-end p-4"
+    >
+        <h3 class="md:text-[12px] lg:text-lg font-semibold text-white">
+            {nameTeacher}
+        </h3>
+        <p class="md:text-[10px] lg:text-sm text-gray-300">
+            {degreeObtained}
+        </p>
+    </div>
+</div>

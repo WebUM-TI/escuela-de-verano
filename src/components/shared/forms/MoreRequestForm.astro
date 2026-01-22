@@ -1,0 +1,75 @@
+---
+import Input from "@components/shared/forms/Input.astro";
+
+const { program, school, modality } = Astro.props;
+---
+<div class="space-y-2">
+    <Input
+        attributes={{
+        id: "c-name",
+        placeholder: "Nombre completo",
+        maxlength: 500,
+        name: "name",
+        size: "col-span-12 md:col-span-6",
+        type: "text",
+        required: true,
+        }}
+    />
+    <Input
+        attributes={{
+        id: "c-document",
+        placeholder: "Documento de identificación",
+        maxlength: 500,
+        name: "document",
+        size: "col-span-12 md:col-span-6",
+        type: "number",
+        required: true,
+        }}
+    />
+    <Input
+        attributes={{
+        id: "c-email",
+        placeholder: "Correo electrónico",
+        maxlength: 500,
+        name: "email",
+        size: "col-span-12 md:col-span-6",
+        type: "email",
+        required: true,
+        }}
+    />
+    <Input
+        attributes={{
+        id: "c-phone",
+        placeholder: "Celular",
+        maxlength: 500,
+        name: "phone",
+        size: "col-span-12 md:col-span-6",
+        type: "number",
+        required: true,
+        }}
+    />
+    <Input
+        attributes={{
+        name: "academic_program",
+        size: "col-span-12 md:col-span-6",
+        type: "hidden",
+        value: program
+        }}
+    />
+    <Input
+        attributes={{
+        name: "school",
+        size: "col-span-12 md:col-span-6",
+        type: "hidden",
+        value: school
+        }}
+    />
+    <Input
+        attributes={{
+        name: "modality",
+        size: "col-span-12 md:col-span-6",
+        type: "hidden",
+        value: modality
+        }}
+    />
+</div>

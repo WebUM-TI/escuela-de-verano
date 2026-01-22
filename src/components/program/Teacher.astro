@@ -1,0 +1,62 @@
+---
+import Slider from '@components/ui/Slider.astro';
+import TeacherCard from '@components/ui/TeacherCard.astro';
+const { teachers = [] } = Astro.props;
+
+// console.log("Profes: ", teachers);
+
+function splitSliders(array: any, size: any) {
+  const result = [];
+  for (let i = 0; i < array.length; i += size) {
+    result.push(array.slice(i, i + size));
+  }
+  return result;
+}
+
+const slidesxMobile = splitSliders(teachers, 2);
+const slidesxDesktop = splitSliders(teachers, 8);
+---
+
+<section
+  class="mt-16 w-full h-auto bg-contain bg-no-repeat bg-center"
+  style={`background-image: url('${import.meta.env.APP_BASE_URL}/images/program-section/lineas-negras.webp')`}
+  x-cloak
+>
+  <div class="container mx-auto md:px-10 lg:px-10 px-7">
+    
+    <div class="text-center sm:mb-10 px-3 sm:px-8 lg:px-20 xl:px-10">
+      <h2
+        class="text-4xl md:text-3xl lg:text-5xl font-bold text-umanizales-verde-titulos pb-5"
+      >
+        Equipo docente
+      </h2>
+    </div>
+    <div class="hidden sm:block">
+      <Slider totalSlides={slidesxDesktop.length}>
+        {
+          slidesxDesktop.map((slides) => (
+            <div class="flex-shrink-0 w-full grid grid-cols-1 md:grid-cols-4 md:gap-6 mt-10">
+              {slides.map((item: any) => (
+                <TeacherCard src={item.image} nameTeacher={item.nameTeacher} degreeObtained={item.degree_obtained} />
+              ))}
+            </div>
+          ))
+        }
+      </Slider>
+    </div>
+
+    <div class="block sm:hidden">
+      <Slider totalSlides={slidesxMobile.length}>
+        {
+          slidesxMobile.map((slides) => (
+            <div class="flex-shrink-0 w-full grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-6 mt-10">
+              {slides.map((item: any) => (
+                <TeacherCard src={item.image} nameTeacher={item.nameTeacher} degreeObtained={item.degree_obtained} />
+              ))}
+            </div>
+          ))
+        }
+      </Slider>
+    </div>
+  </div>
+</section>

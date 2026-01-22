@@ -1,0 +1,14 @@
+---
+import Image from "@components/ui/Image.astro";
+const { logo } = Astro.props;
+---
+
+<div class="row-span-2 flex items-center justify-center bg-transparent p-4">
+  <a href={logo.url}>
+    <Image
+      src={logo.src}
+      alt={logo.alt}
+      class="h-14 w-auto md:h-auto lg:w-20 xl:w-24 md:w-20"
+    />
+  </a>
+</div>

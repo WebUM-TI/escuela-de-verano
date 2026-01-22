@@ -1,0 +1,49 @@
+---
+import { Icon } from "astro-icon/components";
+
+const {
+    attributes: {
+        classList,
+        color = "bg-umanizales-verde-titulos text-white",
+        icon,
+        height,
+        hideTitle,
+        href,
+        id,
+        rounded = "2xl",
+        target,
+        title,
+        width,
+    },
+} = Astro.props;
+---
+
+{
+    (
+        <a
+            class=
+            {
+                `${classList ? classList : ""} ${color} 
+                flex items-center justify-center gap-2 w-auto
+                text-[15px]  md:text-[10px] lg:text-[13px] 
+                py-1 px-4 rounded-${rounded}  shadow-lg 
+                hover:bg-opacity-90 whitespace-nowrap`
+            }
+            rel="noopener noreferrer"
+            href={Astro.props.attributes[":href"] || href}
+            {id}
+            {target}
+        >
+            <span class={hideTitle ? "hidden md:inline" : ""}>{title}</span>{" "}
+            {icon ? (
+                title?.length ? (
+                    <Icon class="w-4 h-4 flex-shrink-0 text-white bg-gray-500 rounded-full p-0.5" name={icon} />
+                ) : (
+                    <Icon class="w-4 h-4 flex-shrink-0 text-white bg-gray-500 rounded-full p-0.5" name={icon} />
+                )
+            ) : (
+                ""
+            )}
+        </a>
+    )
+}

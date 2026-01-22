@@ -1,0 +1,135 @@
+---
+import { Icon } from 'astro-icon/components';
+import Scholarships from '@components/program/Scholarships.astro';
+import Tax from '@components/program/Tax.astro';
+
+const { data = [], status } = Astro.props;
+---
+<section class="relative w-full mt-1 lg:mt-8 2xl:px-36 xl:px-16 lg:px-12 md:px-10 px-7"
+  x-cloak
+>
+    {
+        status === 200 && data?.length
+            ? data.map(
+                  ({
+                      modality,
+                      level_training,
+                      campus_location,
+                      academic_periods,
+                      school_hours,
+                      credits,
+                      degree_obtained,
+                      memo_scholarship,
+                      bien_scholarship,
+                      double_degree_academic_program_id,
+                      tuition_fee,
+                      first_period_credits
+                  }) => (
+                    <div class="relative grid grid-cols-1 md:grid-cols-2 gap-8 items-start h-full py-10">
+                        <div class="space-y-4">
+                            <h2 class="text-center sm:text-left text-umanizales-verde-titulos text-4xl md:text-3xl lg:text-5xl font-bold">Generalidades</h2>
+                            <div x-data="{ activeTab: 'new-students' }" class="mt-14 bg-umanizales-generalidades rounded-2xl">
+                                {/* <div class="flex justify-center space-x-4 mb-6"> */}
+                                {/* <button 
+                                    @click="activeTab = 'new-students'" 
+                                    :class="activeTab === 'new-students' ? 'text-[15px] sm:text-lg text-umanizales-verde-titulos sm:bg-transparent w-1/2' : 'text-umanizales-verde-titulos text-[15px] sm:text-lg bg-yellow-400 w-1/2 rounded-ss-2xl'"
+                                    class="lg:leading-4 md:leading-3 sm:leading-0 leading-4 px-4 py-2 font-semibold md:w-8/12 lg:w-full md:text-[10px] lg:text-[15px] xl:text-[17px] 2xl:text-xl"
+                                >
+                                    Estudiantes a partir el 2021
+                                </button> */}
+                                {/* <button 
+                                    @click="activeTab = 'old-students'" 
+                                    :class="activeTab === 'old-students' ? 'text-umanizales-verde-titulos text-[15px] sm:text-lg sm:text-verde-titulo bg-transparent ' : 'text-umanizales-verde-titulos text-[15px] sm:text-lg bg-yellow-400 w-1/2 rounded-none'"
+                                    class="lg:leading-4 md:leading-3 sm:leading-0 leading-4 px-4 py-2 rounded-se-2xl font-semibold md:w-4/6 lg:w-full md:text-[10px] lg:text-[15px] xl:text-[17px] 2xl:text-xl"
+                                >
+                                    Estudiantes antiguos
+                                </button> */}
+                                {/* </div> */}
+                                <div class="p-3 md:p-2 lg:p-5 lg:px-16 py-2 lg:text-lg md:text-[12px]">
+                                    <div x-show="activeTab === 'new-students'" class="space-y-3">
+                                        <div class="flex items-center space-x-4">
+                                        <Icon class="text-umanizales-verde-titulos w-8 h-8 md:w-6 md:h-6 lg:w-12 lg:h-12" name="shared/title" />
+                                            <div class="flex-1 md:leading-3 lg:leading-5">
+                                            <p class="font-bold text-umanizales-verde-titulos">Título otorgado</p>
+                                            <p class="text-black">{degree_obtained}</p>
+                                            </div>
+                                        </div>
+                                        <hr class="border-gray-600">
+                                        <div class="flex items-center space-x-4">
+                                        <Icon class="text-umanizales-verde-titulos w-8 h-8 md:w-6 md:h-6 lg:w-12 lg:h-12" name="shared/clock" />
+                                            <div class="flex-1 md:leading-3 lg:leading-5">
+                                            <p class="font-bold text-umanizales-verde-titulos">Duración estimada</p>
+                                            <p class="text-black">{academic_periods}</p>
+                                            </div>
+                                        </div>
+                                        <hr class="border-gray-400">
+                                        <div class="flex items-center space-x-4">
+                                        <Icon class="text-umanizales-verde-titulos w-8 h-8 md:w-6 md:h-6 lg:w-12 lg:h-12" name="shared/number" />
+                                            <div class="flex-1 md:leading-3 lg:leading-5">
+                                            <p class="font-bold text-umanizales-verde-titulos">Número de créditos</p>
+                                            <p class="text-black">{credits}</p>
+                                            </div>
+                                        </div>
+                                        <hr class="border-gray-600">
+                                        <div class="flex items-center space-x-4">
+                                        <Icon class="text-umanizales-verde-titulos w-8 h-8 md:w-6 md:h-6 lg:w-12 lg:h-12" name="shared/jornada" />
+                                            <div class="flex-1 md:leading-3 lg:leading-5">
+                                            <p class="font-bold text-umanizales-verde-titulos">Jornada</p>
+                                            <p class="text-black">{school_hours}</p>
+                                            </div>
+                                        </div>
+                                        <hr class="border-gray-400">
+                                        <div class="flex items-center space-x-4">
+                                        <Icon class="text-umanizales-verde-titulos w-8 h-8 md:w-6 md:h-6 lg:w-12 lg:h-12" name="shared/modalidad" />
+                                            <div class="flex-1 md:leading-3 lg:leading-5">
+                                            <p class="font-bold text-umanizales-verde-titulos">Modalidad de formación</p>
+                                            <p class="text-black">{modality}</p>
+                                            </div>
+                                        </div>
+                                        <hr class="border-gray-600">
+                                        <div class="flex items-center space-x-4">
+                                        <Icon class="text-umanizales-verde-titulos w-8 h-8 md:w-6 md:h-6 lg:w-12 lg:h-12" name="shared/location" />
+                                            <div class="flex-1 md:leading-3 lg:leading-5">
+                                            <p class="font-bold text-umanizales-verde-titulos">Lugar de ofrecimiento</p>
+                                            <p class="text-black">{campus_location}</p>
+                                            </div>
+                                        </div>
+                                        {double_degree_academic_program_id !== null && (
+                                        <hr class="border-gray-400">
+                                        <div class="flex items-center space-x-4">
+                                            <Icon class="text-umanizales-verde-titulos w-8 h-8 md:w-6 md:h-6 lg:w-12 lg:h-12" name="shared/doble" />
+                                            <div class="flex-1 md:leading-3 lg:leading-5">
+                                                <p class="font-bold text-umanizales-verde-titulos">Doble titulación</p>
+                                                <p class="text-black">Con otro programa de la UManizales</p>
+                                            </div>
+                                        </div>
+                                        )}
+                                    </div>
+                                </div>        
+                            </div>
+                        </div>  
+                      
+                         <div>
+                            {bien_scholarship || memo_scholarship ? (
+                                <Scholarships
+                                    bien_scholarship={bien_scholarship}
+                                    memo_scholarship={memo_scholarship}
+                                />
+                                ) : (
+                                <Tax
+                                    tuition_fee={tuition_fee}
+                                    first_period_credits={first_period_credits}
+                                    modality={modality}
+                                    level_training={level_training}
+                                    bien_scholarship={bien_scholarship}
+                                    memo_scholarship={memo_scholarship}
+                                />
+                            )}
+                        </div>
+                    </div>
+                  ),
+              )
+            : ""
+    }
+
+</section>

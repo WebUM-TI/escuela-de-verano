@@ -1,0 +1,32 @@
+---
+import Image from "@components/ui/Image.astro";
+
+const { src, title, description } = Astro.props;
+---
+
+<div
+    class="group relative w-full lg:h-48 2xl:h-60 md:h-36 bg-gray-200 rounded-lg overflow-hidden shadow-lg"
+>
+    <Image src={src} alt={title} class="w-full h-auto" />
+    <div
+        class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-umanizales-verde-titulos to-transparent p-4 sm:group-hover:opacity-0 sm:transition-opacity sm:duration-300 hidden sm:block"
+    >
+        <h2
+            class="text-white md:text-sm lg:text-lg text-center font-bold 2xl:text-[20px]"
+        >
+            {title}
+        </h2>
+    </div>
+    <div
+        class="absolute bottom-0 left-0 right-0 bg-umanizales-verde-titulos bg-opacity-80 p-4 sm:transform sm:translate-y-full sm:group-hover:translate-y-0 sm:transition-transform sm:duration-300 text-center"
+    >
+        <h2 class="text-white md:text-sm lg:text-lg 2xl:text-[20px] font-bold">
+            {title}
+        </h2>
+        <p
+            class="text-white mt-2 text-sm sm:text-base md:text-[11px] md:leading-3 lg:leading-6 xl:text-[16px] 2xl:text-[18px]"
+        >
+            {description}
+        </p>
+    </div>
+</div>

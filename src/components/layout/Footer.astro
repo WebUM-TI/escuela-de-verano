@@ -1,0 +1,47 @@
+---
+import FooterWave from "@components/footer/FooterWave.astro";
+import FooterInfo from "@components/footer/FooterInfo.astro";
+import FooterColumn from "@components/footer/FooterColumn.astro";
+import FooterAccordion from "@components/footer/FooterAccordion.astro";
+import FooterBottom from "@components/footer/FooterBottom.astro";
+import FooterData from "@constants/footer/menu.json";
+import Image from "@components/ui/Image.astro";
+
+const { medios, estudiar, normativas } = FooterData;
+---
+<FooterWave />
+<section x-cloak class="bg-umanizales-verde-titulos 2xl:px-36 xl:px-16 lg:px-12 md:px-10 px-7">
+  <div class="relative mx-auto items-start h-full">
+    <div class="grid gap-4">
+      <div class="hidden sm:grid grid-cols-4 gap-4 items-end">
+        <div class="col-span-1 py-2 border-b border-white">
+          <a href="https://umanizales.edu.co/">
+            <Image
+              src="/images/logos/umanizales-white.png"
+              alt="Logo UManizales blanco"
+              class="w-2/5"
+            />
+          </a>
+        </div>
+        <div class="col-span-3 py-2 border-b border-white">
+          <h2 class="text-4xl font-semibold text-white">Más información</h2>
+        </div>
+      </div>
+      <div class="grid grid-cols-4 gap-4 text-white">
+        <FooterInfo />
+        <FooterColumn title="MEDIOS UMANIZALES" items={medios} />
+        <FooterColumn title="ESTUDIAR EN LA UMANIZALES" items={estudiar} />
+        <FooterColumn title="NORMATIVAS" items={normativas} />
+      </div>
+      <div class="sm:hidden space-y-4">
+        <div class="col-span-3 py-6 items-center text-center">
+          <h2 class="text-4xl font-semibold text-white">Más información</h2>
+        </div>
+        <FooterAccordion title="Medios UManizales" items={medios} />
+        <FooterAccordion title="Estudiar en la UManizales" items={estudiar} />
+        <FooterAccordion title="Normativas" items={normativas} />
+      </div>
+      <FooterBottom />
+    </div>
+  </div>
+</section>

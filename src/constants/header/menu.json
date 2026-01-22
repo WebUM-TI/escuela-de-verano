@@ -1,0 +1,23 @@
+{
+  "logo": {
+    "url": "https://umanizales.edu.co/",
+    "src": "/images/logos/LOGO UManizales-FFFFFF.svg",
+    "alt": "Logo UManizales"
+  },
+  "mainNav": [
+    { "label": "Profesores", "href": "https://umanizales.edu.co/direccion-docencia" },
+    { "label": "Administrativos", "href": "https://umanizales.edu.co/administrativos-0" },
+    { "label": "Graduados", "href": "https://umanizales.edu.co/graduados" },
+    { "label": "Campus Virtual", "href": "https://umanizalesvirtual.edu.co/" },
+    { "label": "SIGUM", "href": "http://sigum.umanizales.edu.co/integracion/" }
+  ],
+  "secondaryNav": [
+    { "label": "La Universidad", "href": "https://umanizales.edu.co/historia" },
+    { "label": "Oferta académica", "href": "https://umanizales.edu.co/oferta-academica" },
+    { "label": "Proyección Social", "href": "https://umanizales.edu.co/proyeccion-social" },
+    { "label": "Investigación", "href": "https://umanizales.edu.co/investigaciones-y-posgrados-0" },
+    { "label": "Internacionalización", "href": "https://umanizales.edu.co/internacionalizacion" },
+    { "label": "Pagos", "href": "https://sigum.umanizales.edu.co/pagoLinea/" },
+    { "label": "Contáctanos", "href": "https://agis.umanizales.edu.co/p/portal/contact" }
+  ]
+}

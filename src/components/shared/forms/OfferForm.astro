@@ -1,0 +1,16 @@
+---
+const { enctype, endpoint = "" } = Astro.props;
+import Button from "@components/shared/forms/Button.astro";
+---
+
+<form action={endpoint} data-method="post" {enctype}>
+    <slot />
+    <div class="mt-3">
+        <Button
+            attributes={{
+                title: "Enviar",
+                type: "submit",
+            }}
+        />
+    </div>
+</form>

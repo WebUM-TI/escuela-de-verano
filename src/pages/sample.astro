@@ -1,0 +1,53 @@
+---
+export const prerender = false;
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Banner from "@components/ui/Banner.astro";
+import SidebarFilters from "@components/filters/SidebarFilters.astro";
+import ProgramList from "@components/ui/ProgramList.astro";
+import { getData } from "@resources/index";
+
+const meta = {
+  title: "Oferta académica - Universidad de Manizales",
+  description: "Estudia en la UManizales",
+  keywords:
+    "Universidad de Manizales, educación superior, pregrados, posgrados, Colombia",
+  image: `${import.meta.env.APP_BASE_URL}/images/banner-section/institutional/banner.webp`,
+  url: `${import.meta.env.APP_BASE_URL}/`,
+};
+
+const endpoint = `${import.meta.env.API_URL}/portal/academic-offering/academic-program/`;
+const response = await getData({ url: endpoint });
+const { data: { data: NewProgram = [] } = {}, status: statusNew = 500 } = response;
+
+const endpointCurrentPortal = `${import.meta.env.API_URL}/p/portal/academic-offering/program`;
+const responseCurrentPortal = await getData({ url: endpointCurrentPortal });
+const { data: CurrentProgram = [], status: statusCurrent = 500 } = responseCurrentPortal;
+
+// console.log("Programas nuevos: ", NewProgram.length);
+// console.log("Programas actuales: ", CurrentProgram.length);
+const allPrograms = [ ...NewProgram, ...CurrentProgram ];
+console.log("Todos los programas: ", allPrograms.length);
+
+---
+
+<BaseLayout meta={meta} title="Oferta Académica - Universidad de Manizales">
+  <Banner
+    title="Oferta Académica"
+    ,
+    subtitle="Descubre todas nuestras opciones educativas"
+  />
+
+  {
+      (statusNew === 200 && NewProgram.length > 0) ||
+      (statusCurrent === 200 && CurrentProgram.length > 0)
+      ? allPrograms.map(({ program, status: isPublished } ) => (
+        <p class="font-semibold leading-6 text-sm">{program}</p>
+        <p class="flex leading-5 text-xs">{isPublished ? "Publicado" : "No publicado"}</p>
+      ))
+      : ""
+  }
+
+  <!-- <SidebarFilters serializedPrograms={serializedPrograms} filters={filters}>
+    <ProgramList />
+  </SidebarFilters> -->
+</BaseLayout>

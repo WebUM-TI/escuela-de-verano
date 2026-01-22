@@ -1,0 +1,49 @@
+---
+import { Icon } from "astro-icon/components";
+
+const { totalSlides = 1 } = Astro.props;
+---
+
+<div class="relative overflow-hidden">
+  <div
+    x-data="{ currentIndex: 0, totalSlides: 0 }"
+    x-init=`totalSlides = Number($el.dataset.totalslides)`
+    data-totalslides={totalSlides}
+    class="relative"
+  >
+    <div class="flex justify-center">
+      <div
+        class="inline-flex items-center justify-center bg-umanizales-verde-titulos rounded-full m-auto px-2 py-2 gap-2"
+      >
+        <button
+          @click="currentIndex = Math.max(currentIndex - 1, 0)"
+          class="flex items-center justify-center w-7 h-7 bg-[#5f707a] hover:bg-umanizales-verde-titulos-hover rounded-full border-2 border-umanizales-verde-titulos bg-umanizales-verde-titulos-hover text-white transition"
+        >
+          <Icon
+            class="w-5 h-5 font-bold flex-shrink-0 p-0.5"
+            name="shared/arrow-left"
+          />
+        </button>
+        <div class="text-white font-bold text-lg px-2">
+          <span x-text="currentIndex + 1"></span>/<span x-text="totalSlides"
+          ></span>
+        </div>
+        <button
+          @click="currentIndex = Math.min(currentIndex + 1, totalSlides - 1)"
+          class="flex items-center justify-center w-7 h-7 bg-[#5f707a] hover:bg-umanizales-verde-titulos-hover rounded-full border-2 border-umanizales-verde-titulos bg-umanizales-verde-titulos-hover text-white transition"
+        >
+          <Icon
+            class="w-5 h-5 font-bold flex-shrink-0 p-0.5"
+            name="shared/arrow-right"
+          />
+        </button>
+      </div>
+    </div>
+    <div
+      class="flex transition-transform duration-500 ease-in-out"
+      :style="`transform: translateX(-${currentIndex * 100}%)`"
+    >
+      <slot />
+    </div>
+  </div>
+</div>

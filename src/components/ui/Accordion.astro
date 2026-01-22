@@ -1,0 +1,17 @@
+---
+const { title, items, selected } = Astro.props;
+---
+
+<div class="accordion mt-4">
+  <h3 class="font-bold mb-2" x-text="title"></h3>
+  <template x-for="item in items" :key="item">
+    <label class="flex items-center space-x-2 cursor-pointer">
+      <input
+        type="radio"
+        :value="item"
+        x-model={selected}
+      />
+      <span x-text="item"></span>
+    </label>
+  </template>
+</div>
