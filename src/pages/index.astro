@@ -24,20 +24,111 @@ const responseCurrentPortal = await getData({ url: endpointCurrentPortal });
 const { data: CurrentProgram = [] } = responseCurrentPortal;
 
 const matchModalities = {
-  Pregrado: "Pregrados",
-  Posgrado: "Posgrados",
-  Especialización: "Especializaciones",
-  Maestría: "Maestrías",
-  Doctorado: "Doctorados",
-  Técnico: "Técnico",
-  Tecnología: "Tecnología",
+  Pregrado: "pregrados",
+  Posgrado: "posgrados",
+  Especialización: "especializaciones",
+  Maestría: "maestrias",
+  Doctorado: "doctorados",
+  Técnico: "tecnico",
+  Tecnología: "tecnologia",
 };
+
+// Generate canonical slug from text
+function generateSlug(text) {
+  if (!text) return "";
+  return text
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9\s-]/g, "")
+    .trim()
+    .replace(/\s+/g, "-")
+    .replace(/-+/g, "-");
+}
+
+const filters = [
+  {
+    field: "level_training",
+    title: "Nivel de Formación",
+    options: [
+      { label: "Pregrados", slug: "pregrados" },
+      { label: "Especializaciones", slug: "especializaciones" },
+      { label: "Maestrías", slug: "maestrias" },
+      { label: "Doctorados", slug: "doctorados" },
+      { label: "Técnico", slug: "tecnico" },
+      { label: "Tecnología", slug: "tecnologia" },
+    ],
+    openDefault: true,
+    buttonDefault: "Todos",
+  },
+  {
+    field: "modality",
+    title: "Modalidad",
+    options: [
+      { label: "Presencial", slug: "presencial" },
+      { label: "Virtual", slug: "virtual" },
+      { label: "A Distancia", slug: "a-distancia" },
+    ],
+    openDefault: false,
+    buttonDefault: "Todos",
+  },
+  {
+    field: "school",
+    title: "Facultad",
+    options: [
+      {
+        label: "Ciencias Contables, Económicas y Administrativas",
+        slug: "ciencias-contables-economicas-y-administrativas",
+      },
+      { label: "Ciencias de la Salud", slug: "ciencias-de-la-salud" },
+      { label: "Ciencias e Ingeniería", slug: "ciencias-e-ingenieria" },
+      {
+        label: "Ciencias Sociales y Humanas",
+        slug: "ciencias-sociales-y-humanas",
+      },
+      { label: "Ciencias Jurídicas", slug: "ciencias-juridicas" },
+    ],
+    openDefault: false,
+    buttonDefault: "Todos",
+  },
+  // {
+  //   field: 'campus_location',
+  //   title: 'Lugar de oferta',
+  //   options: [
+  //     { label: 'Manizales', slug: 'manizales' },
+  //     { label: 'Sabaneta', slug: 'sabaneta' },
+  //     { label: 'Villavicencio', slug: 'villavicencio' }
+  //   ],
+  //   openDefault: false,
+  //   buttonDefault: 'Todos'
+  // }
+];
+
+const modalitySlugMap = {};
+const schoolSlugMap = {};
+
+filters.forEach((filter) => {
+  if (filter.field === "modality") {
+    filter.options.forEach((opt) => {
+      modalitySlugMap[opt.label] = opt.slug;
+    });
+  }
+  if (filter.field === "school") {
+    filter.options.forEach((opt) => {
+      schoolSlugMap[opt.label] = opt.slug;
+    });
+  }
+});
 
 function normalize(program, source) {
   return {
     ...program,
     level_training:
-      matchModalities[program.level_training] || program.level_training,
+      matchModalities[program.level_training] ||
+      generateSlug(program.level_training),
+    modality:
+      modalitySlugMap[program.modality] || generateSlug(program.modality || ""),
+    school: schoolSlugMap[program.school] || generateSlug(program.school || ""),
     source,
     url:
       source === "new"
@@ -60,19 +151,18 @@ const mergedPrograms = [
 ];
 
 const customOrder = [
-  "Pregrados",
-  "Especializaciones",
-  "Maestrías",
-  "Doctorados",
-  "Técnico",
-  "Tecnología",
+  "pregrados",
+  "especializaciones",
+  "maestrias",
+  "doctorados",
+  "tecnico",
+  "tecnologia",
 ];
 
 const orderedPrograms = mergedPrograms.sort((a, b) => {
   const indexA = customOrder.indexOf(a.level_training);
   const indexB = customOrder.indexOf(b.level_training);
-  if (indexA === indexB)
-  {
+  if (indexA === indexB) {
     return a.program.localeCompare(b.program, "es", { sensitivity: "base" });
   }
   return indexA - indexB;
@@ -93,50 +183,6 @@ if (urlLevel || urlModality || urlSchool) {
     return matchLevel && matchModality && matchSchool;
   });
 }
-
-const filters = [
-  {
-    field: "level_training",
-    title: "Nivel de Formación",
-    options: [
-      "Pregrados",
-      "Especializaciones",
-      "Maestrías",
-      "Doctorados",
-      "Técnico",
-      "Tecnología",
-    ],
-    openDefault: true,
-    buttonDefault: "Todos",
-  },
-  {
-    field: "modality",
-    title: "Modalidad",
-    options: ["Presencial", "Virtual", "A Distancia"],
-    openDefault: false,
-    buttonDefault: "Todos",
-  },
-  {
-    field: "school",
-    title: "Facultad",
-    options: [
-      "Ciencias Contables, Económicas y Administrativas",
-      "Ciencias de la Salud",
-      "Ciencias e Ingeniería",
-      "Ciencias Sociales y Humanas",
-      "Ciencias Jurídicas",
-    ],
-    openDefault: false,
-    buttonDefault: "Todos",
-  },
-  // {
-  //   field: 'campus_location',
-  //   title: 'Lugar de oferta',
-  //   options: ['Manizales', 'Sabaneta', 'Villavicencio'],
-  //   openDefault: false,
-  //   buttonDefault: 'Todos'
-  // }
-];
 
 const serializedPrograms = JSON.stringify(displayPrograms);
 ---

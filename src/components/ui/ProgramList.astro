@@ -3,20 +3,20 @@ import { Icon } from "astro-icon/components";
 import ProgramCard from "@components/ui/ProgramCard.astro";
 ---
 
-<template x-for="level in level_training" :key="level">
+<template x-for="levelSlug in getUniqueLevels()" :key="levelSlug">
   <div
-    x-show="filteredPrograms().some(program => program.level_training === level)"
+    x-show="filteredPrograms().some(program => program.level_training === levelSlug)"
     class="mb-2 sm:mt-0"
   >
     <h2
       class="text-3xl text-center sm:text-left md:text-5xl font-bold text-umanizales-verde-titulos mb-4"
-      x-text="level"
+      x-text="getLabelFromSlug('level_training', levelSlug)"
     >
     </h2>
     <hr class="w-full border-t-2 border-gray-300 mb-6" />
     <div class="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 mb-20">
       <template
-        x-for="program in filteredPrograms().filter(p => p.level_training === level)"
+        x-for="program in filteredPrograms().filter(p => p.level_training === levelSlug)"
         :key="program.slug"
       >
         <ProgramCard x-bind:program="program" />

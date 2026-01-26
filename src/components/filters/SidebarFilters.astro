@@ -36,6 +36,26 @@ const filterChecks = filters
     ${selectedFilters ? selectedFilters + "," : ""}
     newProgram: [],
     removeAccents(str) { return str.normalize('NFD').replace(/[\\u0300-\\u036f]/g, ''); },
+    
+    // Get label from slug for UI display
+    getLabelFromSlug(field, slug) {
+      if (!slug) return '';
+      const option = this[field].find(opt => opt.slug === slug);
+      return option ? option.label : '';
+    },
+    
+    // Get unique levels from filtered programs, sorted by filter order
+    getUniqueLevels() {
+      const uniqueSlugs = [...new Set(this.filteredPrograms().map(p => p.level_training))];
+      // Sort by the order defined in level_training filter options
+      const filterOrder = this.level_training.map(opt => opt.slug);
+      return uniqueSlugs.sort((a, b) => {
+        const indexA = filterOrder.indexOf(a);
+        const indexB = filterOrder.indexOf(b);
+        return indexA - indexB;
+      });
+    },
+    
     filteredPrograms() {
       return this.newProgram.filter(program => {
         const normalizedQuery = this.removeAccents(this.searchQuery.toLowerCase());
@@ -47,18 +67,23 @@ const filterChecks = filters
           );
       });
     },
+    
     init() {
+      // Hydrate Alpine state from URL slugs (slugs are the source of truth)
       const params = new URLSearchParams(window.location.search);
       this.selected_level_training = params.get('nivel') || '';
       this.selected_modality = params.get('modalidad') || '';
       this.selected_school = params.get('facultad') || '';
+      
       try {
         const parsed = JSON.parse(this.$el.dataset.newProgram || '[]');
         this.newProgram = parsed.map(p => ({ ...p, level_training: (p.level_training || '') }));
       } catch (e) { console.error('Error parsing programs:', e); this.newProgram = []; }
+      
       this.isDesktop = window.innerWidth >= 768;
       window.addEventListener('resize', () => { this.isDesktop = window.innerWidth >= 768; });
     },
+    
     applyFilters() {
       const params = new URLSearchParams();
       if (this.selected_level_training)
@@ -71,6 +96,7 @@ const filterChecks = filters
       const url = queryString ? '/oferta?' + queryString : '/';
       window.location.href = url;
     },
+    
     handleNavigation(event) {
       const target = event.currentTarget;
       const isNewTab = event.metaKey || event.ctrlKey || event.button === 1 || target.getAttribute('target') === '_blank';
@@ -78,6 +104,7 @@ const filterChecks = filters
         this.loading = true;
       }
     },
+    
     scrollToResults() {
       const searchResults = document.getElementById('results-container'); if (searchResults) searchResults.scrollIntoView({ behavior: 'smooth' });
     }

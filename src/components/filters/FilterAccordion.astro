@@ -33,12 +33,12 @@ const {
         >
             {buttonDefault}
         </button>
-        <template x-for={`item in ${items}`} :key="item">
+        <template x-for={`item in ${items}`} :key="item.slug">
             <button
                 class="w-full px-4 py-2 rounded-lg focus:outline-none text-[13px] md:text-[14px] lg:text-base"
-                x-on:click={`${onSelect} = item; applyFilters()`}
-                :class={`{'bg-gray-500 text-white': ${onSelect} === item, 'border border-gray-700 bg-transparent text-gray-700 hover:bg-gray-200 hover:border-gray-700 hover:text-black transition-all duration-200 focus:outline-none': ${onSelect} !== item}`}
-                x-text="item"></button>
+                x-on:click={`${onSelect} = item.slug; applyFilters()`}
+                :class={`{'bg-gray-500 text-white': ${onSelect} === item.slug, 'border border-gray-700 bg-transparent text-gray-700 hover:bg-gray-200 hover:border-gray-700 hover:text-black transition-all duration-200 focus:outline-none': ${onSelect} !== item.slug}`}
+                x-text="item.label"></button>
         </template>
     </div>
 </div>
