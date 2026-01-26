@@ -20,8 +20,12 @@ const {
     status === 200 && data?.length
       ? data.map(({ presentation, video, brochure, curriculum }) => {
           const choosedVideo = video || VideoFromArrayInSlugFile;
-          const choosedBrochure = brochure || BrochureFromArrayInSlugFile;
-          const choosedPensum = curriculum || PensumFromArrayInSlugFile;
+          const choosedBrochure =
+            `https://api.umanizales.edu.co/v1/${brochure}` ||
+            BrochureFromArrayInSlugFile;
+          const choosedPensum =
+            `https://api.umanizales.edu.co/v1/${curriculum}` ||
+            PensumFromArrayInSlugFile;
 
           return (
             <div>

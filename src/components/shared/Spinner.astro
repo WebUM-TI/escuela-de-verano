@@ -4,41 +4,31 @@
 
 <div
   x-data="{
-      onCardClick(event, slug) {
-    // Si no es MouseEvent (por seguridad), permitimos el comportamiento por defecto
+  onCardClick(event, slug) {
     if (typeof event !== 'object' || !('button' in event)) return true;
 
-    // Si no es left-click o se usaron modificadores (ctrl/meta/shift/alt), permitimos el comportamiento por defecto
     if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
       return true;
     }
-
-    // Evitamos la navegación por defecto para poder mostrar spinner
     event.preventDefault();
-
-    // Activamos spinner
     this.loading = true;
-
-    // Redirigimos (pequeño retardo para que el spinner se muestre)
     setTimeout(() => {
-      // usa assign para comportamiento de navegación estándar
       window.location.assign('/' + slug);
     }, 50);
 
     return false;
   },
   init() {
-  window.addEventListener('pageshow', () => { this.loading = false; });
-
-    // popstate: back/forward
+    window.addEventListener('pageshow', () => { this.loading = false; });
     window.addEventListener('popstate', () => { this.loading = false; });
-
-    // visibilitychange: por si la pestaña se oculta/visibiliza
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') this.loading = false;
+      setTimeout(() => {
+        document.visibilityState === 'visible';
+      }, 3000);
     });
-}
-    }"
+  }
+  }"
   x-show="loading"
   id="spinner"
   @click.self="loading = false"

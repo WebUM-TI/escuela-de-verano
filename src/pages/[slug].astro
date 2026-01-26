@@ -19,7 +19,9 @@ export async function getStaticPaths() {
   const response = await getData({ url: endpoint });
   const { data: { data = [] } = {} } = response;
 
-  const activePrograms = data.filter((program: any) => program.status === true || program.status === "true");
+  const activePrograms = data.filter(
+    (program: any) => program.status === true || program.status === "true",
+  );
   // console.log("Programas activos:", activePrograms.map((p: any) => p.slug));
 
   return activePrograms.map((program: any) => ({
@@ -72,27 +74,27 @@ const dataComplementaryBySlug: Record<string, any> = {
     curriculum: `${import.meta.env.APP_BASE_URL}/documents/pensum/${slug}/pensum.pdf`,
     teachers: [
       {
-        image: '/images/teacher/88739.webp',
+        image: "/images/teacher/88739.webp",
         nameTeacher: "Julián Andrés Torres Camacho",
         // degree_obtained: "Contador Público",
       },
       {
-        image: '/images/teacher/carolina.webp',
+        image: "/images/teacher/carolina.webp",
         nameTeacher: "Carolina Palacio Parra",
         // degree_obtained: "Administrador de Empresas",
       },
       {
-        image: '/images/teacher/120360.webp',
+        image: "/images/teacher/120360.webp",
         nameTeacher: "Miguel Gomez Gomez",
         // degree_obtained: "Contador Público",
       },
       {
-        image: '/images/teacher/119432.webp',
+        image: "/images/teacher/119432.webp",
         nameTeacher: "Juliana Ordoñez Buitrago",
         // degree_obtained: "Administrador de Empresas",
       },
       {
-        image: '/images/teacher/58609.webp',
+        image: "/images/teacher/58609.webp",
         nameTeacher: "Daniel Vélez",
         // degree_obtained: "Administrador de Empresas",
       },
@@ -106,27 +108,27 @@ const dataComplementaryBySlug: Record<string, any> = {
     curriculum: `${import.meta.env.APP_BASE_URL}/documents/pensum/${slug}/pensum.pdf`,
     teachers: [
       {
-        image: '/images/teacher/88739.webp',
+        image: "/images/teacher/88739.webp",
         nameTeacher: "Julián Andrés Torres Camacho",
         // degree_obtained: "Contador Público",
       },
       {
-        image: '/images/teacher/carolina.webp',
+        image: "/images/teacher/carolina.webp",
         nameTeacher: "Carolina Palacio Parra",
         // degree_obtained: "Administrador de Empresas",
       },
       {
-        image: '/images/teacher/120360.webp',
+        image: "/images/teacher/120360.webp",
         nameTeacher: "Miguel Gomez Gomez",
         // degree_obtained: "Contador Público",
       },
       {
-        image: '/images/teacher/119432.webp',
+        image: "/images/teacher/119432.webp",
         nameTeacher: "Juliana Ordoñez Buitrago",
         // degree_obtained: "Administrador de Empresas",
       },
       {
-        image: '/images/teacher/58609.webp',
+        image: "/images/teacher/58609.webp",
         nameTeacher: "Daniel Vélez",
         // degree_obtained: "Administrador de Empresas",
       },
@@ -139,25 +141,25 @@ const dataComplementaryBySlug: Record<string, any> = {
     curriculum: `${import.meta.env.APP_BASE_URL}/documents/pensum/${slug}/pensum.pdf`,
     teachers: [
       {
-        image: '/images/teacher/1206.webp',
+        image: "/images/teacher/1206.webp",
         nameTeacher: "Carlos Alberto Dávila Cruz",
         // degree_obtained: "Contador Público",
       },
       {
-        image: '/images/teacher/546.webp',
+        image: "/images/teacher/546.webp",
         nameTeacher: "Carlos Humberto Gonzalez Escobar",
         // degree_obtained: "Administrador de Empresas",
       },
       {
-        image: '/images/teacher/455.webp',
+        image: "/images/teacher/455.webp",
         nameTeacher: "Juan Carlos Marín Sánchez",
         // degree_obtained: "Administrador de Empresas",
       },
       {
-        image: '/images/teacher/28021_A.webp',
+        image: "/images/teacher/28021_A.webp",
         nameTeacher: "Gloria Yaneth Florez Perez",
         // degree_obtained: "Administrador de Empresas",
-      }
+      },
     ],
   },
   "maestria-en-ecologia-politica-virtual": {
@@ -168,25 +170,25 @@ const dataComplementaryBySlug: Record<string, any> = {
     curriculum: `${import.meta.env.APP_BASE_URL}/documents/pensum/${slug}/pensum.pdf`,
     teachers: [
       {
-        image: '/images/teacher/1206.webp',
+        image: "/images/teacher/1206.webp",
         nameTeacher: "Carlos Alberto Dávila Cruz",
         // degree_obtained: "Contador Público",
       },
       {
-        image: '/images/teacher/546.webp',
+        image: "/images/teacher/546.webp",
         nameTeacher: "Carlos Humberto Gonzalez Escobar",
         // degree_obtained: "Administrador de Empresas",
       },
       {
-        image: '/images/teacher/455.webp',
+        image: "/images/teacher/455.webp",
         nameTeacher: "Juan Carlos Marín Sánchez",
         // degree_obtained: "Administrador de Empresas",
       },
       {
-        image: '/images/teacher/28021_A.webp',
+        image: "/images/teacher/28021_A.webp",
         nameTeacher: "Gloria Yaneth Florez Perez",
         // degree_obtained: "Administrador de Empresas",
-      }
+      },
     ],
   },
   "economia-virtual": {
@@ -197,37 +199,37 @@ const dataComplementaryBySlug: Record<string, any> = {
     curriculum: `${import.meta.env.APP_BASE_URL}/documents/pensum/${slug}/pensum.pdf`,
     teachers: [
       {
-        image: '/images/teacher/2297.webp',
+        image: "/images/teacher/2297.webp",
         nameTeacher: "Alejandro Barrera Escobar",
         // degree_obtained: "Administrador de Empresas",
       },
       {
-        image: '/images/teacher/27043_C.webp',
+        image: "/images/teacher/27043_C.webp",
         nameTeacher: "Judith Estella Alzate Acevedo",
         // degree_obtained: "Administrador de Empresas",
       },
       {
-        image: '/images/teacher/75278.webp',
+        image: "/images/teacher/75278.webp",
         nameTeacher: "Bilver Adrian Astorquiza Bustos",
         // degree_obtained: "Administrador de Empresas",
       },
       {
-        image: '/images/teacher/27428.webp',
+        image: "/images/teacher/27428.webp",
         nameTeacher: "Natalia Mejía Franco",
         // degree_obtained: "Administrador de Empresas",
       },
       {
-        image: '/images/teacher/339_A.webp',
+        image: "/images/teacher/339_A.webp",
         nameTeacher: "Daniel Tabares Peralta",
         // degree_obtained: "Administrador de Empresas",
       },
       {
-        image: '/images/teacher/2889.webp',
+        image: "/images/teacher/2889.webp",
         nameTeacher: "Juan Felipe Castellanos Martinez",
         // degree_obtained: "Administrador de Empresas",
       },
       {
-        image: '/images/teacher/94022.webp',
+        image: "/images/teacher/94022.webp",
         nameTeacher: "Juan Manuel Aristizabal Tamayo",
         // degree_obtained: "Administrador de Empresas",
       },
@@ -240,42 +242,42 @@ const dataComplementaryBySlug: Record<string, any> = {
     curriculum: `${import.meta.env.APP_BASE_URL}/documents/pensum/${slug}/pensum.pdf`,
     teachers: [
       {
-        image: '/images/teacher/2283_D.webp',
+        image: "/images/teacher/2283_D.webp",
         nameTeacher: "Carlos David Cardona Arenas",
         // degree_obtained: "Administrador de Empresas",
       },
       {
-        image: '/images/teacher/25032_B.webp',
+        image: "/images/teacher/25032_B.webp",
         nameTeacher: "Rafael Gómez Gómez",
         // degree_obtained: "Administrador de Empresas",
       },
       {
-        image: '/images/teacher/339_A.webp',
+        image: "/images/teacher/339_A.webp",
         nameTeacher: "Daniel Tabares Peralta",
         // degree_obtained: "Administrador de Empresas",
       },
       {
-        image: '/images/teacher/75278.webp',
+        image: "/images/teacher/75278.webp",
         nameTeacher: "Bilver Adrian Astorquiza Bustos",
         // degree_obtained: "Administrador de Empresas",
       },
       {
-        image: '/images/teacher/11468.webp',
+        image: "/images/teacher/11468.webp",
         nameTeacher: "Juan Felipe Jaramillo Salazar",
         // degree_obtained: "Administrador de Empresas",
       },
       {
-        image: '/images/teacher/37405.webp',
+        image: "/images/teacher/37405.webp",
         nameTeacher: "Daniel Osorio Barreto",
         // degree_obtained: "Administrador de Empresas",
       },
       {
-        image: '/images/teacher/94022.webp',
+        image: "/images/teacher/94022.webp",
         nameTeacher: "Juan Manuel Aristizabal Tamayo",
         // degree_obtained: "Administrador de Empresas",
       },
       {
-        image: '/images/teacher/2889.webp',
+        image: "/images/teacher/2889.webp",
         nameTeacher: "Juan Felipe Castellanos Martinez",
         // degree_obtained: "Administrador de Empresas",
       },
@@ -289,35 +291,35 @@ const dataComplementaryBySlug: Record<string, any> = {
     curriculum: `${import.meta.env.APP_BASE_URL}/documents/pensum/${slug}/pensum.pdf`,
     teachers: [
       {
-        image: '/images/teacher/29607_A.webp',
+        image: "/images/teacher/29607_A.webp",
         nameTeacher: "Eliana Morales Zuluaga",
         // degree_obtained: "Contador Público",
       },
       {
-        image: '/images/teacher/25032_B.webp',
+        image: "/images/teacher/25032_B.webp",
         nameTeacher: "Rafael Gómez Gómez",
         // degree_obtained: "Administrador de Empresas",
       },
       {
-        image: '/images/teacher/9634.webp',
+        image: "/images/teacher/9634.webp",
         nameTeacher: "Jorge Eduardo Álzate Arbeláez",
         // degree_obtained: "Administrador de Empresas",
       },
       {
-        image: '/images/teacher/27428.webp',
+        image: "/images/teacher/27428.webp",
         nameTeacher: "Natalia Mejía Franco",
         // degree_obtained: "Administrador de Empresas",
       },
       {
-        image: '/images/teacher/75278.webp',
+        image: "/images/teacher/75278.webp",
         nameTeacher: "Bilver Adrian Astorquiza Bustos",
         // degree_obtained: "Administrador de Empresas",
       },
       {
-        image: '/images/teacher/30891.webp',
+        image: "/images/teacher/30891.webp",
         nameTeacher: "Natalia Vargas Marín",
         // degree_obtained: "Administrador de Empresas",
-      }
+      },
     ],
   },
   "maestria-en-finanzas": {
@@ -327,32 +329,32 @@ const dataComplementaryBySlug: Record<string, any> = {
     curriculum: `${import.meta.env.APP_BASE_URL}/documents/pensum/${slug}/pensum.pdf`,
     teachers: [
       {
-        image: '/images/teacher/29607_A.webp',
+        image: "/images/teacher/29607_A.webp",
         nameTeacher: "Eliana Morales Zuluaga",
         // degree_obtained: "Contador Público",
       },
       {
-        image: '/images/teacher/25032_B.webp',
+        image: "/images/teacher/25032_B.webp",
         nameTeacher: "Rafael Gómez Gómez",
         // degree_obtained: "Administrador de Empresas",
       },
       {
-        image: '/images/teacher/30891.webp',
+        image: "/images/teacher/30891.webp",
         nameTeacher: "Natalia Vargas Marín",
         // degree_obtained: "Administrador de Empresas",
       },
       {
-        image: '/images/teacher/114627.webp',
+        image: "/images/teacher/114627.webp",
         nameTeacher: "Diego Alejandro Blanco Gil",
         // degree_obtained: "Administrador de Empresas",
       },
       {
-        image: '/images/teacher/9634.webp',
+        image: "/images/teacher/9634.webp",
         nameTeacher: "Jorge Eduardo Álzate Arbeláez",
         // degree_obtained: "Administrador de Empresas",
       },
       {
-        image: '/images/teacher/2889.webp',
+        image: "/images/teacher/2889.webp",
         nameTeacher: "Juan Felipe Castellanos Martinez",
         // degree_obtained: "Administrador de Empresas",
       },
@@ -365,32 +367,32 @@ const dataComplementaryBySlug: Record<string, any> = {
     curriculum: `${import.meta.env.APP_BASE_URL}/documents/pensum/${slug}/pensum.pdf`,
     teachers: [
       {
-        image: '/images/teacher/29607_A.webp',
+        image: "/images/teacher/29607_A.webp",
         nameTeacher: "Eliana Morales Zuluaga",
         // degree_obtained: "Contador Público",
       },
       {
-        image: '/images/teacher/25032_B.webp',
+        image: "/images/teacher/25032_B.webp",
         nameTeacher: "Rafael Gómez Gómez",
         // degree_obtained: "Administrador de Empresas",
       },
       {
-        image: '/images/teacher/30891.webp',
+        image: "/images/teacher/30891.webp",
         nameTeacher: "Natalia Vargas Marín",
         // degree_obtained: "Administrador de Empresas",
       },
       {
-        image: '/images/teacher/114627.webp',
+        image: "/images/teacher/114627.webp",
         nameTeacher: "Diego Alejandro Blanco Gil",
         // degree_obtained: "Administrador de Empresas",
       },
       {
-        image: '/images/teacher/9634.webp',
+        image: "/images/teacher/9634.webp",
         nameTeacher: "Jorge Eduardo Álzate Arbeláez",
         // degree_obtained: "Administrador de Empresas",
       },
       {
-        image: '/images/teacher/2889.webp',
+        image: "/images/teacher/2889.webp",
         nameTeacher: "Juan Felipe Castellanos Martinez",
         // degree_obtained: "Administrador de Empresas",
       },
@@ -403,37 +405,37 @@ const dataComplementaryBySlug: Record<string, any> = {
     curriculum: `${import.meta.env.APP_BASE_URL}/documents/pensum/${slug}/pensum.pdf`,
     teachers: [
       {
-        image: '/images/teacher/claudia-jurado-alvaran.webp',
+        image: "/images/teacher/claudia-jurado-alvaran.webp",
         nameTeacher: "Claudia Jurado Alvaran",
         // degree_obtained: "Contador Público",
       },
       {
-        image: '/images/teacher/daniel-alfredo-landinez-martinez.webp',
+        image: "/images/teacher/daniel-alfredo-landinez-martinez.webp",
         nameTeacher: "Daniel Alfredo Landinez Martínez ",
         // degree_obtained: "Contador Público",
       },
       {
-        image: '/images/teacher/paula-vanessa-sanchez-agudelo.webp',
+        image: "/images/teacher/paula-vanessa-sanchez-agudelo.webp",
         nameTeacher: "Paula Vanessa Sánchez Agudelo",
         // degree_obtained: "Contador Público",
       },
       {
-        image: '/images/teacher/jaime-alberto-restrepo-soto.webp',
+        image: "/images/teacher/jaime-alberto-restrepo-soto.webp",
         nameTeacher: "Jaime Alberto Restrepo Soto",
         // degree_obtained: "Contador Público",
       },
       {
-        image: '/images/teacher/german-guarin-jurado.webp',
+        image: "/images/teacher/german-guarin-jurado.webp",
         nameTeacher: "German Guarín Jurado",
         // degree_obtained: "Administrador de Empresas",
       },
       {
-        image: '/images/teacher/guillermo-orlando-sierra-sierra.webp',
+        image: "/images/teacher/guillermo-orlando-sierra-sierra.webp",
         nameTeacher: "Guillermo Orlando Sierra Sierra",
         // degree_obtained: "Administrador de Empresas",
       },
       {
-        image: '/images/teacher/gonzalo-tamayo-giraldo.webp',
+        image: "/images/teacher/gonzalo-tamayo-giraldo.webp",
         nameTeacher: "Gonzalo Tamayo Giraldo",
         // degree_obtained: "Administrador de Empresas",
       },
@@ -446,32 +448,32 @@ const dataComplementaryBySlug: Record<string, any> = {
     curriculum: `${import.meta.env.APP_BASE_URL}/documents/pensum/${slug}/pensum.pdf`,
     teachers: [
       {
-        image: '/images/teacher/aleidy-yohana-amorocho.webp',
+        image: "/images/teacher/aleidy-yohana-amorocho.webp",
         nameTeacher: "Aleidy Yohana Amorocho",
         // degree_obtained: "Contador Público",
       },
       {
-        image: '/images/teacher/jaime-alberto-restrepo-soto.webp',
+        image: "/images/teacher/jaime-alberto-restrepo-soto.webp",
         nameTeacher: "Jaime Alberto Restrepo Soto",
         // degree_obtained: "Contador Público",
       },
       {
-        image: '/images/teacher/german-guarin-jurado.webp',
+        image: "/images/teacher/german-guarin-jurado.webp",
         nameTeacher: "German Guarín Jurado",
         // degree_obtained: "Administrador de Empresas",
       },
       {
-        image: '/images/teacher/guillermo-orlando-sierra-sierra.webp',
+        image: "/images/teacher/guillermo-orlando-sierra-sierra.webp",
         nameTeacher: "Guillermo Orlando Sierra Sierra",
         // degree_obtained: "Administrador de Empresas",
       },
       {
-        image: '/images/teacher/gonzalo-tamayo-giraldo.webp',
+        image: "/images/teacher/gonzalo-tamayo-giraldo.webp",
         nameTeacher: "Gonzalo Tamayo Giraldo",
         // degree_obtained: "Administrador de Empresas",
       },
       {
-        image: '/images/teacher/yiminson-riascos-torres.webp',
+        image: "/images/teacher/yiminson-riascos-torres.webp",
         nameTeacher: "Yiminson Riascos Torres",
         // degree_obtained: "Administrador de Empresas",
       },
@@ -484,32 +486,32 @@ const dataComplementaryBySlug: Record<string, any> = {
     curriculum: `${import.meta.env.APP_BASE_URL}/documents/pensum/${slug}/pensum.pdf`,
     teachers: [
       {
-        image: '/images/teacher/aleidy-yohana-amorocho.webp',
+        image: "/images/teacher/aleidy-yohana-amorocho.webp",
         nameTeacher: "Aleidy Yohana Amorocho",
         // degree_obtained: "Contador Público",
       },
       {
-        image: '/images/teacher/jaime-alberto-restrepo-soto.webp',
+        image: "/images/teacher/jaime-alberto-restrepo-soto.webp",
         nameTeacher: "Jaime Alberto Restrepo Soto",
         // degree_obtained: "Contador Público",
       },
       {
-        image: '/images/teacher/german-guarin-jurado.webp',
+        image: "/images/teacher/german-guarin-jurado.webp",
         nameTeacher: "German Guarín Jurado",
         // degree_obtained: "Administrador de Empresas",
       },
       {
-        image: '/images/teacher/guillermo-orlando-sierra-sierra.webp',
+        image: "/images/teacher/guillermo-orlando-sierra-sierra.webp",
         nameTeacher: "Guillermo Orlando Sierra Sierra",
         // degree_obtained: "Administrador de Empresas",
       },
       {
-        image: '/images/teacher/gonzalo-tamayo-giraldo.webp',
+        image: "/images/teacher/gonzalo-tamayo-giraldo.webp",
         nameTeacher: "Gonzalo Tamayo Giraldo",
         // degree_obtained: "Administrador de Empresas",
       },
       {
-        image: '/images/teacher/yiminson-riascos-torres.webp',
+        image: "/images/teacher/yiminson-riascos-torres.webp",
         nameTeacher: "Yiminson Riascos Torres",
         // degree_obtained: "Administrador de Empresas",
       },
@@ -530,6 +532,7 @@ if (modality === "Presencial") {
   whatsappLink = "https://wa.me/573043770400";
 }
 ---
+
 <BaseLayout meta={meta} title=`${nameProgram} | Universidad de Manizales`>
   <div>
     <BannerProgram

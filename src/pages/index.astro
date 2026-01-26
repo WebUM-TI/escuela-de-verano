@@ -45,8 +45,8 @@ function normalize(program, source) {
         : `https://umanizales.edu.co/oferta-academica/${program.slug}`,
     image:
       source === "new"
-        // ? `${import.meta.env.API_URL}/${program.banner}`
-        ? `/images/banner-section/${program.slug}/banner.webp`
+        ? // ? `${import.meta.env.API_URL}/${program.banner}`
+          `/images/banner-section/${program.slug}/banner.webp`
         : program.image,
   };
 }
@@ -72,11 +72,27 @@ const orderedPrograms = mergedPrograms.sort((a, b) => {
   const indexA = customOrder.indexOf(a.level_training);
   const indexB = customOrder.indexOf(b.level_training);
   if (indexA === indexB)
+  {
     return a.program.localeCompare(b.program, "es", { sensitivity: "base" });
-  console.log("Index A ", indexA)
-  console.log("Index B ", indexB)
+  }
   return indexA - indexB;
 });
+
+const urlParams = Astro.url.searchParams;
+const urlLevel = urlParams.get("nivel");
+const urlModality = urlParams.get("modalidad");
+const urlSchool = urlParams.get("facultad");
+
+let displayPrograms = orderedPrograms;
+
+if (urlLevel || urlModality || urlSchool) {
+  displayPrograms = orderedPrograms.filter((program) => {
+    const matchLevel = urlLevel ? program.level_training === urlLevel : true;
+    const matchModality = urlModality ? program.modality === urlModality : true;
+    const matchSchool = urlSchool ? program.school === urlSchool : true;
+    return matchLevel && matchModality && matchSchool;
+  });
+}
 
 const filters = [
   {
@@ -122,7 +138,7 @@ const filters = [
   // }
 ];
 
-const serializedPrograms = JSON.stringify(orderedPrograms);
+const serializedPrograms = JSON.stringify(displayPrograms);
 ---
 
 <BaseLayout meta={meta} title="Oferta Académica - Universidad de Manizales">

@@ -5,7 +5,11 @@
 <div
     class="group relative w-full h-48 lg:h-44 2xl:h-50 md:h-36 bg-gray-200 rounded-lg overflow-hidden shadow-lg"
 >
-    <a class="absolute inset-0" :href="program.url" @click="loading = true;">
+    <a
+        class="absolute inset-0"
+        :href="program.url"
+        @click="handleNavigation($event)"
+    >
         <div
             class="absolute inset-0 bg-cover bg-center"
             :style="program.image ? `background-image: url('${program.image}')` : 'background-color: #ccc;'"
