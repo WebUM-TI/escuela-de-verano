@@ -1,7 +1,26 @@
 ---
-const { src, alt = "", class: className = "" } = Astro.props;
+const {
+    src,
+    alt = "",
+    class: className = "",
+    priority = false,
+    width,
+    height,
+    sizes,
+    decoding = "async",
+} = Astro.props;
 const baseUrl = import.meta.env.APP_BASE_URL || "";
 const imageUrl = `${baseUrl.replace(/\/$/, "")}${src.startsWith("/") ? src : "/" + src}`;
 ---
 
-<img src={imageUrl} alt={alt} class={className} loading="lazy" />
+<img
+    src={imageUrl}
+    alt={alt}
+    class={className}
+    width={width}
+    height={height}
+    sizes={sizes}
+    loading={priority ? "eager" : "lazy"}
+    fetchpriority={priority ? "high" : "auto"}
+    decoding={decoding}
+/>

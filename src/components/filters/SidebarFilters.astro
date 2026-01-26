@@ -93,7 +93,7 @@ const filterChecks = filters
       if (this.selected_school)
         params.set('facultad', this.selected_school);
       const queryString = params.toString();
-      const url = queryString ? '/oferta?' + queryString : '/';
+      const url = queryString ? '/?' + queryString : '/';
       window.location.href = url;
     },
     
