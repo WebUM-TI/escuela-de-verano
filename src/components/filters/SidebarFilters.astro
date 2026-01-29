@@ -37,17 +37,14 @@ const filterChecks = filters
     newProgram: [],
     removeAccents(str) { return str.normalize('NFD').replace(/[\\u0300-\\u036f]/g, ''); },
     
-    // Get label from slug for UI display
     getLabelFromSlug(field, slug) {
       if (!slug) return '';
       const option = this[field].find(opt => opt.slug === slug);
       return option ? option.label : '';
     },
     
-    // Get unique levels from filtered programs, sorted by filter order
     getUniqueLevels() {
       const uniqueSlugs = [...new Set(this.filteredPrograms().map(p => p.level_training))];
-      // Sort by the order defined in level_training filter options
       const filterOrder = this.level_training.map(opt => opt.slug);
       return uniqueSlugs.sort((a, b) => {
         const indexA = filterOrder.indexOf(a);
@@ -69,7 +66,6 @@ const filterChecks = filters
     },
     
     init() {
-      // Hydrate Alpine state from URL slugs (slugs are the source of truth)
       const params = new URLSearchParams(window.location.search);
       this.selected_level_training = params.get('nivel') || '';
       this.selected_modality = params.get('modalidad') || '';
@@ -93,7 +89,7 @@ const filterChecks = filters
       if (this.selected_school)
         params.set('facultad', this.selected_school);
       const queryString = params.toString();
-      const url = queryString ? '/oferta?' + queryString : '/';
+      const url = queryString ? '/?' + queryString : '/';
       window.location.href = url;
     },
     

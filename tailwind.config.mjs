@@ -1,7 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 export default {
 	content: ['./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}'],
-  	darkMode: 'class',
+	darkMode: 'class',
 	theme: {
 		extend: {
 			colors: {
@@ -22,10 +22,19 @@ export default {
 			screens: {
 				'3xl': '1980px',
 			},
+			keyframes: {
+				'fade-in': {
+					'0%': { opacity: '0' },
+					'100%': { opacity: '1' },
+				},
+			},
+			animation: {
+				'fade-in': 'fade-in 0.3s ease-in-out',
+			},
 		},
 	},
 	plugins: [
 		require('@tailwindcss/forms'),
-    	require('@tailwindcss/aspect-ratio'), 
+		require('@tailwindcss/aspect-ratio'),
 	],
 }

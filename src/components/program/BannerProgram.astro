@@ -1,221 +1,149 @@
 ---
 import Image from "@components/ui/Image.astro";
 import Tabs from "@components/shared/Tabs.astro";
+import { SCHOOL_OPTIONS } from '@constants/schools';
 
-const { 
-  data = [], 
-  status, 
-  bannerImage, 
-  snies_id: sniesFromArrayInSlugFile, 
-  accredited_registry: accreditedFromArrayInSlugFile, 
-  qualified_registry: qualifiedFromArrayInSlugFile 
+const {
+  data,
+  status,
+  bannerImage,
+  snies_id: sniesFromArrayInSlugFile,
+  accredited_registry: accreditedFromArrayInSlugFile,
+  qualified_registry: qualifiedFromArrayInSlugFile,
 } = Astro.props;
 
-console.log("Url Banner: ", bannerImage);
+const school = data[0]?.school;
+const theme = SCHOOL_OPTIONS[school];
+
+// Fallback defensivo
+const bannerBg = theme?.bg ?? "bg-[#1a5f3e]";
 ---
-<section class="relative w-full"
-  x-cloak
->
+
+<section class={`relative w-full ${bannerBg}`} x-cloak>
   <Image
     src={`${bannerImage}`}
-    alt="Background Wave Shape"
+    alt="Banner del Programa"
     class="w-full h-[43.5vh] sm:h-[auto] object-cover"
+    priority={true}
+    width={1920}
+    height={600}
   />
+
+{theme?.images && (
+    <>
+      <Image
+        src={theme.images.desktopBg}
+        alt="Background Wave Shape"
+        class="absolute top-0 left-0 w-full h-auto z-10 mix-blend-multiply hidden sm:block"
+        width={1920}
+        height={600}
+      />
+      <Image
+        src={theme.images.mobileBg}
+        alt="Background Wave Shape - Mobile"
+        class="absolute top-0 left-0 w-full h-auto z-10 mix-blend-multiply block sm:hidden"
+        width={768}
+        height={400}
+      />
+      <Image
+        src={theme.images.desktopFooter}
+        alt="Footer Wave Shape"
+        class="absolute bottom-0 left-0 w-full h-auto z-10 hidden sm:block"
+      />
+      <Image
+        src={theme.images.mobileFooter}
+        alt="Footer Wave Shape - Mobile"
+        class="absolute bottom-0 left-0 w-full h-auto z-10 block md:hidden translate-y-4"
+      />
+    </>
+  )}
 
   {
     status === 200 && data?.length
-    ? data.map(
-    ({
-      program,
-      snies_id,
-      accredited_registry,
-      qualified_registry,
-      school,
-      modality
-    }) => {
+      ? data.map(
+          ({
+            program,
+            snies_id,
+            accredited_registry,
+            qualified_registry,
+            school,
+            modality,
+          }) => {
+            const choosedSnies = snies_id || sniesFromArrayInSlugFile;
+            const choosedQualified =
+              qualified_registry || qualifiedFromArrayInSlugFile;
+            const choosedAccredited =
+              accredited_registry || accreditedFromArrayInSlugFile;
 
-      const choosedSnies = snies_id || sniesFromArrayInSlugFile;
-      const choosedQualified = qualified_registry || qualifiedFromArrayInSlugFile;
-      const choosedAccredited = accredited_registry || accreditedFromArrayInSlugFile;
+            return (
+              <div>
+                <div class="absolute inset-0 flex items-start z-20 pt-16 md:pt-14 lg:pt-10 xl:pt-28 2xl:pt-40">
+                  <div class="relative z-20 grid grid-cols-1 md:grid-cols-[4fr_2fr] w-full px-6 sm:px-12 lg:px-20 gap-8 md:translate-y-6 lg:translate-y-14">
+                    <div class="flex flex-col justify-center text-white">
+                      <div>
+                        {program && program != "null" && (
+                          <h1
+                            class={`font-bold pr-10 leading-7 sm:leading-8 md:leading-10 drop-shadow-[0_0_2px_black] mt-5 sm:mt-0
+                              ${
+                                program.length > 45
+                                  ? "text-2xl sm:text-3xl md:text-2xl lg:text-3xl xl:text-5xl 2xl:text-6xl"
+                                  : "text-3xl sm:text-2xl md:text-3xl lg:text-5xl xl:text-6xl 2xl:text-7xl"
+                              } 
+                            `}
+                          >
+                            {program}
+                          </h1>
+                        )}
+                      </div>
 
-      return (
-        <div>
-          {school === "Ciencias Contables, Económicas y Administrativas" && (
-            <div>
-              <Image
-                src="/images/banner-section/FCCEA/background-wave-shape.webp"
-                alt="Background Wave Shape"
-                class="absolute top-0 left-0 w-full h-auto z-10 mix-blend-multiply hidden sm:block"
-              />
-              <Image
-                src="/images/banner-section/FCCEA/mobile-background-wave-shape.webp"
-                alt="Background Wave Shape - Mobile"
-                class="absolute top-0 left-0 w-full h-auto z-10 mix-blend-multiply block sm:hidden"
-              />
-              <Image
-                src="/images/banner-section/FCCEA/wave-shape.webp"
-                alt="Footer Wave Shape"
-                class="absolute bottom-0 left-0 w-full h-auto z-10 hidden sm:block"
-              />
-              <Image
-                src="/images/banner-section/FCCEA/mobile-wave-shape.webp"
-                alt="Footer Wave Shape - Mobile"
-                class="absolute bottom-0 left-0 h-auto -mt-20 block md:hidden w-full z-10 translate-y-4"
-              />
-            </div>
-          )}
-          {school === "Ciencias Sociales y Humanas" && (
-            <div>
-              <Image
-                src="/images/banner-section/FCSH/background-wave-shape.webp"
-                alt="Background Wave Shape"
-                class="absolute top-0 left-0 w-full h-auto z-10 mix-blend-multiply hidden sm:block"
-              />
-              <Image
-                src="/images/banner-section/FCSH/mobile-background-wave-shape.webp"
-                alt="Background Wave Shape - Mobile"
-                class="absolute top-0 left-0 w-full h-auto z-10 mix-blend-multiply block sm:hidden"
-              />
-              <Image
-                src="/images/banner-section/FCSH/wave-shape.webp"
-                alt="Footer Wave Shape"
-                class="absolute bottom-0 left-0 w-full h-auto z-10 hidden sm:block"
-              />
-              <Image
-                src="/images/banner-section/FCSH/mobile-wave-shape.webp"
-                alt="Footer Wave Shape - Mobile"
-                class="absolute bottom-0 left-0 h-auto -mt-20 block md:hidden w-full z-10 translate-y-4"
-              />
-            </div>
-          )}
-          {school === "Ciencias e Ingeniería" && (
-            <div>
-              <Image
-                src="/images/banner-section/FCI/background-wave-shape.webp"
-                alt="Background Wave Shape"
-                class="absolute top-0 left-0 w-full h-auto z-10 mix-blend-multiply hidden sm:block"
-              />
-              <Image
-                src="/images/banner-section/FCI/mobile-background-wave-shape.webp"
-                alt="Background Wave Shape - Mobile"
-                class="absolute top-0 left-0 w-full h-auto z-10 mix-blend-multiply block sm:hidden"
-              />
-              <Image
-                src="/images/banner-section/FCI/wave-shape.webp"
-                alt="Footer Wave Shape"
-                class="absolute bottom-0 left-0 w-full h-auto z-10 hidden sm:block"
-              />
-              <Image
-                src="/images/banner-section/FCI/mobile-wave-shape.webp"
-                alt="Footer Wave Shape - Mobile"
-                class="absolute bottom-0 left-0 h-auto -mt-20 block md:hidden w-full z-10 translate-y-4"
-              />
-            </div>
-          )}
-          {school === "Ciencias Jurídicas" && (
-            <div>
-              <Image
-                src="/images/banner-section/FCJ/background-wave-shape.webp"
-                alt="Background Wave Shape"
-                class="absolute top-0 left-0 w-full h-auto z-10 mix-blend-multiply hidden sm:block"
-              />
-              <Image
-                src="/images/banner-section/FCJ/mobile-background-wave-shape.webp"
-                alt="Background Wave Shape - Mobile"
-                class="absolute top-0 left-0 w-full h-auto z-10 mix-blend-multiply block sm:hidden"
-              />
-              <Image
-                src="/images/banner-section/FCJ/wave-shape.webp"
-                alt="Footer Wave Shape"
-                class="absolute bottom-0 left-0 w-full h-auto z-10 hidden sm:block"
-              />
-              <Image
-                src="/images/banner-section/FCJ/mobile-wave-shape.webp"
-                alt="Footer Wave Shape - Mobile"
-                class="absolute bottom-0 left-0 h-auto -mt-20 block md:hidden w-full z-10 translate-y-4"
-              />
-            </div>
-          )}
-          {school === "Ciencias de la Salud" && (
-            <div>
-              <Image
-                src="/images/banner-section/FCS/background-wave-shape.webp"
-                alt="Background Wave Shape"
-                class="absolute top-0 left-0 w-full h-auto z-10 mix-blend-multiply hidden sm:block"
-              />
-              <Image
-                src="/images/banner-section/FCS/mobile-background-wave-shape.webp"
-                alt="Background Wave Shape - Mobile"
-                class="absolute top-0 left-0 w-full h-auto z-10 mix-blend-multiply block sm:hidden"
-              />
-              <Image
-                src="/images/banner-section/FCS/wave-shape.webp"
-                alt="Footer Wave Shape"
-                class="absolute bottom-0 left-0 w-full h-auto z-10 hidden sm:block"
-              />
-              <Image
-                src="/images/banner-section/FCS/mobile-wave-shape.webp"
-                alt="Footer Wave Shape - Mobile"
-                class="absolute bottom-0 left-0 h-auto -mt-20 block md:hidden w-full z-10 translate-y-4"
-              />
-            </div>
-          )}
+                      <div class="grid grid-cols-1 sm:grid-cols-5 gap-2 mt-2 lg:mt-0">
+                        {choosedSnies && choosedSnies != "null" && (
+                          <div class="lg:p-1 drop-shadow-[0_0_7px_black] text-sm md:text-sm xl:text-base text-left sm:col-span-1 lg:border-l-2 lg:border-white first:border-l-0">
+                            <p class="font-bold">Código SNIES</p>
+                            <p>{choosedSnies}</p>
+                          </div>
+                        )}
+                        {choosedAccredited && choosedAccredited != "null" && (
+                          <div class="lg:p-1 drop-shadow-[0_0_2px_black] text-sm md:text-sm xl:text-base text-left sm:col-span-2 lg:border-l-2 lg:border-white first:border-l-0">
+                            <div class="lg:ml-5">
+                              <p class="font-bold">
+                                Acreditación de alta calidad
+                              </p>
+                              <p>{choosedAccredited}</p>
+                            </div>
+                          </div>
+                        )}
+                        {choosedQualified && choosedQualified != "null" && (
+                          <div class="lg:p-1 drop-shadow-[0_0_2px_black] text-sm md:text-sm xl:text-base text-left sm:col-span-2 lg:border-l-2 lg:border-white">
+                            <div class="lg:ml-5">
+                              <p class="font-bold">Registro Calificado</p>
+                              <p>{choosedQualified}</p>
+                            </div>
+                          </div>
+                        )}
+                      </div>
 
-          <div class="absolute inset-0 flex items-start z-20 pt-16 md:pt-14 lg:pt-10 xl:pt-28 2xl:pt-40">
-            <div class="relative z-20 grid grid-cols-1 md:grid-cols-[4fr_2fr] w-full px-6 sm:px-12 lg:px-20 gap-8 md:translate-y-6 lg:translate-y-14">
-
-              <div class="flex flex-col justify-center text-white">
-                <div>
-                  {program && (
-                    <h1 class={`font-bold pr-10 leading-7 sm:leading-8 md:leading-10 drop-shadow-[0_0_2px_black] mt-5 sm:mt-0
-                      ${program.length > 45
-                        ? "text-2xl sm:text-3xl md:text-2xl lg:text-3xl xl:text-5xl 2xl:text-6xl"
-                        : "text-3xl sm:text-2xl md:text-3xl lg:text-5xl xl:text-6xl 2xl:text-7xl"
-                      } `}
-                    >{program}</h1>
-                  )}
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-5 gap-2 mt-2 lg:mt-0">
-                  {choosedSnies && ( 
-                    <div class="lg:p-1 drop-shadow-[0_0_7px_black] text-sm md:text-sm xl:text-base text-left sm:col-span-1 lg:border-l-2 lg:border-white first:border-l-0">
-                      <p class="font-bold">Código SNIES</p>
-                      <p>{choosedSnies}</p>
-                    </div>
-                  )}
-                  {choosedAccredited && (
-                    <div class="lg:p-1 drop-shadow-[0_0_2px_black] text-sm md:text-sm xl:text-base text-left sm:col-span-2 lg:border-l-2 lg:border-white first:border-l-0">
-                      <div class="lg:ml-5">
-                        <p class="font-bold">Acreditación de alta calidad</p>
-                        <p>{choosedAccredited}</p>
+                      <div>
+                        {school && school != "null" && (
+                          <div class="col-span-1 sm:col-span-3 lg:mt-3 sm:mt-2 bg-umanizales-verde-titulos w-full sm:w-3/4 text-center rounded-3xl p-1 order-1 sm:order-4 mt-2 md:mt-4">
+                            <h3 class="text-[12px] md:text-[12px] lg:text-[15px] xl:text-xl 2xl:text-xl text-white font-bold">
+                              Facultad de {school}
+                            </h3>
+                          </div>
+                        )}
                       </div>
                     </div>
-                  )}
-                  {choosedQualified && (
-                    <div class="lg:p-1 drop-shadow-[0_0_2px_black] text-sm md:text-sm xl:text-base text-left sm:col-span-2 lg:border-l-2 lg:border-white">
-                      <div class="lg:ml-5">
-                        <p class="font-bold">Registro Calificado</p>
-                        <p>{choosedQualified}</p>
-                      </div>
-                    </div>
-                  )}
-                </div>
-
-                <div>
-                  {school && (
-                    <div class="col-span-1 sm:col-span-3 lg:mt-3 sm:mt-2 bg-umanizales-verde-titulos w-full sm:w-3/4 text-center rounded-3xl p-1 order-1 sm:order-4 mt-2 md:mt-4">
-                      <h3 class="text-[12px] md:text-[12px] lg:text-[15px] xl:text-xl 2xl:text-xl text-white font-bold">Facultad de {school}</h3>
-                    </div>
-                  )}
+                    <Tabs
+                      program={program}
+                      school={school}
+                      modality={modality}
+                    />
+                  </div>
                 </div>
               </div>
-              <Tabs program={program} school={school} modality={modality} />
-            </div>
-          </div>
-        </div>
-      );
-    })
-    : ""
+            );
+          },
+        )
+      : ""
   }
-
 </section>

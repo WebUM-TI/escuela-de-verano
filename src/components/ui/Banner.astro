@@ -8,11 +8,11 @@ const {
 } = Astro.props;
 ---
 
-<section class="relative w-full">
+<section class="relative w-full bg-[#577979]">
     <Image
         src={image}
         alt="Banner Background"
-        class="w-full h-[43.5vh] sm:h-[auto] object-cover"
+        class="w-full h-[43.5vh] sm:h-[auto] object-cover animate-fade-in"
         priority={true}
         width={1920}
         height={600}
@@ -58,7 +58,7 @@ const {
                     {
                         title && (
                             <h1
-                                class={`font-bold pr-10 leading-7 sm:leading-8 md:leading-10 drop-shadow-[0_0_2px_black] mt-24 sm:mt-0
+                                class={`font-bold pr-10 leading-7 sm:leading-8 md:leading-10 drop-shadow-[0_0_4px_rgba(0,0,0,0.8)] mt-24 sm:mt-0
                       ${
                           title.length > 45
                               ? "text-2xl sm:text-3xl md:text-2xl lg:text-3xl xl:text-5xl 2xl:text-6xl"
@@ -75,7 +75,7 @@ const {
                     {
                         subtitle && (
                             <div class="col-span-1 sm:col-span-3">
-                                <h3 class="text-[13px] sm:text-2xl text-white font-bold">
+                                <h3 class="text-[13px] sm:text-2xl text-white font-bold drop-shadow-[0_0_4px_rgba(0,0,0,0.8)]">
                                     {subtitle}
                                 </h3>
                             </div>

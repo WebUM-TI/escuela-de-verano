@@ -1,11 +1,13 @@
 ---
-export const prerender = false;
 import BaseLayout from "@layouts/BaseLayout.astro";
 import Banner from "@components/ui/Banner.astro";
 import SidebarFilters from "@components/filters/SidebarFilters.astro";
 import ProgramList from "@components/ui/ProgramList.astro";
 import { getData } from "@resources/index";
 import { getCachedPrograms } from "@utils/programCache";
+import { processPrograms } from "@utils/programProcessor";
+import { filterProgramsByUrl } from "@utils/programFilter";
+import { FILTER_CONFIG } from "@constants/filterConfig";
 
 const meta = {
   title: "Oferta académica - Universidad de Manizales",
@@ -26,166 +28,12 @@ const { NewProgram, CurrentProgram } = await getCachedPrograms(
   endpoints,
 );
 
-const matchModalities = {
-  Pregrado: "pregrados",
-  Posgrado: "posgrados",
-  Especialización: "especializaciones",
-  Maestría: "maestrias",
-  Doctorado: "doctorados",
-  Técnico: "tecnico",
-  Tecnología: "tecnologia",
-};
+const allPrograms = processPrograms(NewProgram, CurrentProgram);
 
-// Generate canonical slug from text
-function generateSlug(text) {
-  if (!text) return "";
-  return text
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9\s-]/g, "")
-    .trim()
-    .replace(/\s+/g, "-")
-    .replace(/-+/g, "-");
-}
-
-const filters = [
-  {
-    field: "level_training",
-    title: "Nivel de Formación",
-    options: [
-      { label: "Pregrados", slug: "pregrados" },
-      { label: "Especializaciones", slug: "especializaciones" },
-      { label: "Maestrías", slug: "maestrias" },
-      { label: "Doctorados", slug: "doctorados" },
-      { label: "Técnico", slug: "tecnico" },
-      { label: "Tecnología", slug: "tecnologia" },
-    ],
-    openDefault: true,
-    buttonDefault: "Todos",
-  },
-  {
-    field: "modality",
-    title: "Modalidad",
-    options: [
-      { label: "Presencial", slug: "presencial" },
-      { label: "Virtual", slug: "virtual" },
-      { label: "A Distancia", slug: "a-distancia" },
-    ],
-    openDefault: false,
-    buttonDefault: "Todos",
-  },
-  {
-    field: "school",
-    title: "Facultad",
-    options: [
-      {
-        label: "Ciencias Contables, Económicas y Administrativas",
-        slug: "ciencias-contables-economicas-y-administrativas",
-      },
-      { label: "Ciencias de la Salud", slug: "ciencias-de-la-salud" },
-      { label: "Ciencias e Ingeniería", slug: "ciencias-e-ingenieria" },
-      {
-        label: "Ciencias Sociales y Humanas",
-        slug: "ciencias-sociales-y-humanas",
-      },
-      { label: "Ciencias Jurídicas", slug: "ciencias-juridicas" },
-    ],
-    openDefault: false,
-    buttonDefault: "Todos",
-  },
-  // {
-  //   field: 'campus_location',
-  //   title: 'Lugar de oferta',
-  //   options: [
-  //     { label: 'Manizales', slug: 'manizales' },
-  //     { label: 'Sabaneta', slug: 'sabaneta' },
-  //     { label: 'Villavicencio', slug: 'villavicencio' }
-  //   ],
-  //   openDefault: false,
-  //   buttonDefault: 'Todos'
-  // }
-];
-
-const modalitySlugMap = {};
-const schoolSlugMap = {};
-
-filters.forEach((filter) => {
-  if (filter.field === "modality") {
-    filter.options.forEach((opt) => {
-      modalitySlugMap[opt.label] = opt.slug;
-    });
-  }
-  if (filter.field === "school") {
-    filter.options.forEach((opt) => {
-      schoolSlugMap[opt.label] = opt.slug;
-    });
-  }
-});
-
-function normalize(program, source) {
-  return {
-    ...program,
-    level_training:
-      matchModalities[program.level_training] ||
-      generateSlug(program.level_training),
-    modality:
-      modalitySlugMap[program.modality] || generateSlug(program.modality || ""),
-    school: schoolSlugMap[program.school] || generateSlug(program.school || ""),
-    source,
-    url:
-      source === "new"
-        ? `${program.slug}`
-        : `https://umanizales.edu.co/oferta-academica/${program.slug}`,
-    image:
-      source === "new"
-        ? // ? `${import.meta.env.API_URL}/${program.banner}`
-          `/images/banner-section/${program.slug}/banner.webp`
-        : program.image,
-  };
-}
-
-const mergedPrograms = [
-  ...NewProgram.filter((p) => p.status).map((p) => normalize(p, "new")),
-  ...CurrentProgram.filter((p) => {
-    const match = NewProgram.find((n) => n.slug === p.slug);
-    return !match || !match.status;
-  }).map((p) => normalize(p, "old")),
-];
-
-const customOrder = [
-  "pregrados",
-  "especializaciones",
-  "maestrias",
-  "doctorados",
-  "tecnico",
-  "tecnologia",
-];
-
-const orderedPrograms = mergedPrograms.sort((a, b) => {
-  const indexA = customOrder.indexOf(a.level_training);
-  const indexB = customOrder.indexOf(b.level_training);
-  if (indexA === indexB) {
-    return a.program.localeCompare(b.program, "es", { sensitivity: "base" });
-  }
-  return indexA - indexB;
-});
-
-const urlParams = Astro.url.searchParams;
-const urlLevel = urlParams.get("nivel");
-const urlModality = urlParams.get("modalidad");
-const urlSchool = urlParams.get("facultad");
-
-let displayPrograms = orderedPrograms;
-
-if (urlLevel || urlModality || urlSchool) {
-  displayPrograms = orderedPrograms.filter((program) => {
-    const matchLevel = urlLevel ? program.level_training === urlLevel : true;
-    const matchModality = urlModality ? program.modality === urlModality : true;
-    const matchSchool = urlSchool ? program.school === urlSchool : true;
-    return matchLevel && matchModality && matchSchool;
-  });
-}
+const displayPrograms = filterProgramsByUrl(
+  allPrograms,
+  Astro.url.searchParams,
+);
 
 const serializedPrograms = JSON.stringify(displayPrograms);
 ---
@@ -193,10 +41,12 @@ const serializedPrograms = JSON.stringify(displayPrograms);
 <BaseLayout meta={meta} title="Oferta Académica - Universidad de Manizales">
   <Banner
     title="Oferta Académica"
-    ,
     subtitle="Descubre todas nuestras opciones educativas"
   />
-  <SidebarFilters serializedPrograms={serializedPrograms} filters={filters}>
+  <SidebarFilters
+    serializedPrograms={serializedPrograms}
+    filters={FILTER_CONFIG}
+  >
     <ProgramList />
   </SidebarFilters>
 </BaseLayout>

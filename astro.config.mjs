@@ -20,7 +20,7 @@ export default defineConfig({
   integrations: [alpinejs(), icon(), tailwind()],
   base: process.env.NODE_ENV === 'production' ? '/oferta/' : '/',
   // base: '/oferta/',
-  output: 'hybrid',
+  output: 'server',
   adapter: node({
     mode: 'standalone'
   }),
