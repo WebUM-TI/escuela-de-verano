@@ -17,7 +17,7 @@ import ProgramCard from "@components/ui/ProgramCard.astro";
     <div class="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 mb-20">
       <template
         x-for="program in filteredPrograms().filter(p => p.level_training === levelSlug)"
-        :key="program.slug"
+        :key="program.slug + '-' + program.modality"
       >
         <ProgramCard x-bind:program="program" />
       </template>

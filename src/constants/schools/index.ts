@@ -3,7 +3,8 @@ export const SCHOOL_OPTIONS = {
     bg: "bg-[#fedd72]",
     images: {
       desktopBg: "/images/banner-section/FCCEA/background-wave-shape.webp",
-      mobileBg: "/images/banner-section/FCCEA/mobile-background-wave-shape.webp",
+      mobileBg:
+        "/images/banner-section/FCCEA/mobile-background-wave-shape.webp",
       desktopFooter: "/images/banner-section/FCCEA/wave-shape.webp",
       mobileFooter: "/images/banner-section/FCCEA/mobile-wave-shape.webp",
     },
@@ -17,7 +18,7 @@ export const SCHOOL_OPTIONS = {
       mobileFooter: "/images/banner-section/FCSH/mobile-wave-shape.webp",
     },
   },
-  "Ciencias e Ingeniería": {
+  "Ciencias e Ingenierías": {
     bg: "bg-[#57bc79]",
     images: {
       desktopBg: "/images/banner-section/FCI/background-wave-shape.webp",

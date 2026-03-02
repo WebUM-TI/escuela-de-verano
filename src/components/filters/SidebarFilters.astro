@@ -89,7 +89,7 @@ const filterChecks = filters
       if (this.selected_school)
         params.set('facultad', this.selected_school);
       const queryString = params.toString();
-      const url = queryString ? '/?' + queryString : '/';
+      const url = queryString ? '/oferta/?' + queryString : '/oferta/';
       window.location.href = url;
     },
     
@@ -132,7 +132,7 @@ const filterChecks = filters
     </button>
     <div class="mt-7 sm:mt-1">
       <button
-        @click="window.location.href = '/'"
+        @click="window.location.href = '/oferta/'"
         class="flex justify-between items-center w-full px-1 py-2 bg-transparent text-gray-700 underline rounded-lg"
       >
         Limpiar filtros

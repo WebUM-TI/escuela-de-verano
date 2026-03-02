@@ -1,3 +1,3 @@
 export function resolveBannerImage(program: any, slug: string): string {
-    return program.image || `/images/banner-section/${slug}/banner.webp`;
+  return program.image || `${import.meta.env.API_URL}/${program.banner}`;
 }

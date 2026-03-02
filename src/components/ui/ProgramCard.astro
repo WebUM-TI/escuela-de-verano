@@ -3,56 +3,53 @@
 ---
 
 <div
-    class="group relative w-full h-48 lg:h-44 2xl:h-50 md:h-36 bg-gray-200 rounded-lg overflow-hidden shadow-lg"
+  class="group relative w-full h-48 lg:h-44 2xl:h-50 md:h-36 bg-gray-200 rounded-lg overflow-hidden shadow-lg"
 >
-    <a
-        class="absolute inset-0"
-        :href="program.url"
-        @click="handleNavigation($event)"
+  <a
+    class="absolute inset-0"
+    :href="program.url"
+    @click="handleNavigation($event)"
+  >
+    <div
+      class="absolute inset-0 bg-cover bg-center"
+      :style="program.image ? `background-image: url('${program.image}')` : 'background-color: #ccc;'"
     >
-        <div
-            class="absolute inset-0 bg-cover bg-center"
-            :style="program.image ? `background-image: url('${program.image}')` : 'background-color: #ccc;'"
+    </div>
+    <div
+      class="hidden md:block absolute bottom-0 left-0 right-0 bg-gradient-to-t from-umanizales-verde-titulos to-transparent p-4 sm:group-hover:opacity-0 sm:transition-opacity sm:duration-300"
+    >
+      <h2
+        class="text-white md:text-sm lg:text-lg text-left font-bold 2xl:text-[20px] lg:leading-5"
+        x-text="program.program"
+      >
+      </h2>
+    </div>
+    <div
+      class="absolute bottom-0 left-0 right-0 bg-umanizales-verde-titulos bg-opacity-80 p-4 sm:transform sm:translate-y-full sm:group-hover:translate-y-0 sm:transition-transform sm:duration-300 text-left"
+    >
+      <div class="hidden md:block">
+        <h2
+          class="text-white md:text-sm lg:text-lg 2xl:text-[20px] font-bold lg:leading-5"
+          x-text="program.program"
         >
-        </div>
-        <div
-            class="hidden md:block absolute bottom-0 left-0 right-0 bg-gradient-to-t from-umanizales-verde-titulos to-transparent p-4 sm:group-hover:opacity-0 sm:transition-opacity sm:duration-300"
+        </h2>
+        <p
+          class="text-white mt-2 text-sm sm:text-base md:text-[11px] md:leading-3 lg:leading-5 xl:text-[16px] 2xl:text-[18px]"
         >
-            <h2
-                class="text-white md:text-sm lg:text-lg text-left font-bold 2xl:text-[20px] lg:leading-5"
-                x-text="program.program"
-            >
-            </h2>
-        </div>
-        <div
-            class="absolute bottom-0 left-0 right-0 bg-umanizales-verde-titulos bg-opacity-80 p-4 sm:transform sm:translate-y-full sm:group-hover:translate-y-0 sm:transition-transform sm:duration-300 text-left"
-        >
-            <div class="hidden md:block">
-                <h2
-                    class="text-white md:text-sm lg:text-lg 2xl:text-[20px] font-bold lg:leading-5"
-                    x-text="program.program"
-                >
-                </h2>
-                <p
-                    class="text-white mt-2 text-sm sm:text-base md:text-[11px] md:leading-3 lg:leading-5 xl:text-[16px] 2xl:text-[18px]"
-                >
-                    <span>Código SNIES:</span>
-                    <span x-text="program.snies_id"></span><br />
-                    <span x-text="program.school"></span>
-                </p>
-            </div>
-            <div class="block md:hidden">
-                <h2
-                    class="text-white font-bold leading-5"
-                    x-text="program.program"
-                >
-                </h2>
-                <p class="text-white mt-1 text-sm leading-5">
-                    <span>Código SNIES:</span>
-                    <span x-text="program.snies_id"></span><br />
-                    <span x-text="program.school"></span>
-                </p>
-            </div>
-        </div>
-    </a>
+          <span>Código SNIES:</span>
+          <span x-text="program.snies_id"></span><br />
+          <span x-text="program.school"></span>
+        </p>
+      </div>
+      <div class="block md:hidden">
+        <h2 class="text-white font-bold leading-5" x-text="program.program">
+        </h2>
+        <p class="text-white mt-1 text-sm leading-5">
+          <span>Código SNIES:</span>
+          <span x-text="program.snies_id"></span><br />
+          <span x-text="program.school"></span>
+        </p>
+      </div>
+    </div>
+  </a>
 </div>

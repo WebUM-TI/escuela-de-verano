@@ -1,7 +1,7 @@
 ---
 import Image from "@components/ui/Image.astro";
 import Tabs from "@components/shared/Tabs.astro";
-import { SCHOOL_OPTIONS } from '@constants/schools';
+import { SCHOOL_OPTIONS } from "@constants/schools";
 
 const {
   data,
@@ -15,48 +15,51 @@ const {
 const school = data[0]?.school;
 const theme = SCHOOL_OPTIONS[school];
 
-// Fallback defensivo
 const bannerBg = theme?.bg ?? "bg-[#1a5f3e]";
 ---
 
 <section class={`relative w-full ${bannerBg}`} x-cloak>
-  <Image
+  <img
     src={`${bannerImage}`}
     alt="Banner del Programa"
     class="w-full h-[43.5vh] sm:h-[auto] object-cover"
-    priority={true}
-    width={1920}
-    height={600}
+    width="1920"
+    height="600"
+    loading="eager"
+    fetchpriority="high"
+    decoding="async"
   />
 
-{theme?.images && (
-    <>
-      <Image
-        src={theme.images.desktopBg}
-        alt="Background Wave Shape"
-        class="absolute top-0 left-0 w-full h-auto z-10 mix-blend-multiply hidden sm:block"
-        width={1920}
-        height={600}
-      />
-      <Image
-        src={theme.images.mobileBg}
-        alt="Background Wave Shape - Mobile"
-        class="absolute top-0 left-0 w-full h-auto z-10 mix-blend-multiply block sm:hidden"
-        width={768}
-        height={400}
-      />
-      <Image
-        src={theme.images.desktopFooter}
-        alt="Footer Wave Shape"
-        class="absolute bottom-0 left-0 w-full h-auto z-10 hidden sm:block"
-      />
-      <Image
-        src={theme.images.mobileFooter}
-        alt="Footer Wave Shape - Mobile"
-        class="absolute bottom-0 left-0 w-full h-auto z-10 block md:hidden translate-y-4"
-      />
-    </>
-  )}
+  {
+    theme?.images && (
+      <>
+        <Image
+          src={theme.images.desktopBg}
+          alt="Background Wave Shape"
+          class="absolute top-0 left-0 w-full h-auto z-10 mix-blend-multiply hidden sm:block"
+          width={1920}
+          height={600}
+        />
+        <Image
+          src={theme.images.mobileBg}
+          alt="Background Wave Shape - Mobile"
+          class="absolute top-0 left-0 w-full h-auto z-10 mix-blend-multiply block sm:hidden"
+          width={768}
+          height={400}
+        />
+        <Image
+          src={theme.images.desktopFooter}
+          alt="Footer Wave Shape"
+          class="absolute bottom-0 left-0 w-full h-auto z-10 hidden sm:block"
+        />
+        <Image
+          src={theme.images.mobileFooter}
+          alt="Footer Wave Shape - Mobile"
+          class="absolute bottom-0 left-0 w-full h-auto z-10 block md:hidden translate-y-4"
+        />
+      </>
+    )
+  }
 
   {
     status === 200 && data?.length
