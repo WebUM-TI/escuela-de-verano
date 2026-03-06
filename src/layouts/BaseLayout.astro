@@ -13,8 +13,8 @@ import ScrollTop from "@components/floating/ScrollTop.astro";
 import "@styles/global.css";
 
 interface Props {
-    meta?: Record<string, any>;
-    title?: string;
+  meta?: Record<string, any>;
+  title?: string;
 }
 
 const { meta = {}, title = "Universidad de Manizales" } = Astro.props;
@@ -22,42 +22,42 @@ const { meta = {}, title = "Universidad de Manizales" } = Astro.props;
 
 <!doctype html>
 <html lang="es">
-    <head>
-        <!-- <GoogleAnalytics /> -->
-        <GoogleAnalyticsPortalWeb />
-        <MicrosoftClarity />
-        <MetaTags {...meta} />
-        <title>{`${title} | ${import.meta.env.APP_NAME}`}</title>
-        <Favicon />
-        <ViewTransitions />
-    </head>
-    <body
-        class="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 h-full"
-        x-data="{ showScrollTop: false }"
-        x-init="window.addEventListener('scroll', () => showScrollTop = window.scrollY > 200)"
-    >
-        <Header />
-        <main>
-            <div class="h-screen flex flex-col">
-                <slot />
-                <Footer />
-            </div>
-        </main>
-        <AccesibilityDock />
-        <ScrollTop />
-        <Alert />
-        <script>
-            import { handleSubmit, toggleSpinner } from "@resources/index.ts";
-            document.addEventListener("astro:before-preparation", (e) => {
-                toggleSpinner("show");
-            });
-            document.addEventListener("astro:page-load", (e) => {
-                toggleSpinner("hide");
-                const forms = document.querySelectorAll("form[data-method]");
-                forms.forEach((form) => {
-                    form.addEventListener("submit", handleSubmit);
-                });
-            });
-        </script>
-    </body>
+  <head>
+    <!-- <GoogleAnalytics /> -->
+    <GoogleAnalyticsPortalWeb />
+    <MicrosoftClarity />
+    <MetaTags {...meta} />
+    <title>{`${title} | ${import.meta.env.APP_NAME}`}</title>
+    <Favicon />
+    <ViewTransitions />
+  </head>
+  <body
+    class="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 h-full"
+    x-data="{ showScrollTop: false }"
+    x-init="window.addEventListener('scroll', () => showScrollTop = window.scrollY > 200)"
+  >
+    <Header />
+    <main>
+      <div class="h-screen flex flex-col">
+        <slot />
+        <Footer />
+      </div>
+    </main>
+    <AccesibilityDock />
+    <ScrollTop />
+    <Alert />
+    <script>
+      import { handleSubmit, toggleSpinner } from "@resources/index.ts";
+      document.addEventListener("astro:before-preparation", (e) => {
+        toggleSpinner("show");
+      });
+      document.addEventListener("astro:page-load", (e) => {
+        toggleSpinner("hide");
+        const forms = document.querySelectorAll("form[data-method]");
+        forms.forEach((form) => {
+          form.addEventListener("submit", handleSubmit);
+        });
+      });
+    </script>
+  </body>
 </html>

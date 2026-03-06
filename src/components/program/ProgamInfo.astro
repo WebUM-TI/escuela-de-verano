@@ -7,6 +7,7 @@ import { SCHOOL_NAME_BG_COLOR_LIGHT } from '@constants/shared';
 const { data = [], status } = Astro.props;
 const school = data[0]?.school;
 const theme = SCHOOL_NAME_BG_COLOR_LIGHT[school];
+console.log(theme);
 ---
 <section class="relative w-full mt-1 lg:mt-8 2xl:px-36 xl:px-16 lg:px-12 md:px-10 px-7"
   x-cloak
@@ -31,7 +32,7 @@ const theme = SCHOOL_NAME_BG_COLOR_LIGHT[school];
                     <div class="relative grid grid-cols-1 md:grid-cols-2 gap-8 items-start h-full py-10">
                         <div class="space-y-4">
                             <h2 class="text-center sm:text-left text-umanizales-verde-titulos text-4xl md:text-3xl lg:text-5xl font-bold">Generalidades</h2>
-                            <div x-data="{ activeTab: 'new-students' }" class={`mt-14 bg-[${theme}] rounded-2xl`}>
+                            <div x-data="{ activeTab: 'new-students' }" class="mt-14 rounded-2xl" style={`background-color: ${theme}`}>
                                 {/* <div class="flex justify-center space-x-4 mb-6"> */}
                                 {/* <button 
                                     @click="activeTab = 'new-students'" 
