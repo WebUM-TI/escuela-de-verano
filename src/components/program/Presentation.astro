@@ -1,15 +1,10 @@
 ---
-import { Icon } from "astro-icon/components";
 import YouTubeIframe from "@components/ui/YouTubeIframe.astro";
 import Button from "@components/ui/Button.astro";
 
-const {
-  data = [],
-  status,
-  video: VideoFromArrayInSlugFile,
-  brochure: BrochureFromArrayInSlugFile,
-  curriculum: PensumFromArrayInSlugFile,
-} = Astro.props;
+const BASE_URL = import.meta.env.API_URL;
+
+const { data = [], status, video: VideoFromArrayInSlugFile } = Astro.props;
 ---
 
 <section
@@ -20,13 +15,6 @@ const {
     status === 200 && data?.length
       ? data.map(({ presentation, video, brochure, curriculum }) => {
           const choosedVideo = video || VideoFromArrayInSlugFile;
-          const choosedBrochure =
-            `https://api.umanizales.edu.co/v1/${brochure}` ||
-            BrochureFromArrayInSlugFile;
-          const choosedPensum =
-            `https://api.umanizales.edu.co/v1/${curriculum}` ||
-            PensumFromArrayInSlugFile;
-
           return (
             <div>
               <div class="relative grid grid-cols-1 lg:grid-cols-2 gap-8 items-center h-full">
@@ -39,23 +27,23 @@ const {
                   </p>
                   <div class="border-t border-gray-300 my-6" />
                   <div class="flex flex-col md:flex-row justify-center items-center gap-4">
-                    {choosedPensum && (
+                    {curriculum && (
                       <Button
                         attributes={{
                           target: "_blank",
                           title: "Plan de estudios",
-                          ":href": `${choosedPensum}`,
+                          ":href": `${BASE_URL}/${curriculum}`,
                           icon: "shared/download",
                         }}
                       />
                     )}
 
-                    {choosedBrochure && (
+                    {brochure && (
                       <Button
                         attributes={{
                           target: "_blank",
                           title: "Información general",
-                          ":href": `${choosedBrochure}`,
+                          ":href": `${BASE_URL}/${brochure}`,
                           icon: "shared/download",
                         }}
                       />

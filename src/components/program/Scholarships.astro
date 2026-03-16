@@ -1,12 +1,57 @@
 ---
 import Button from "@components/ui/Button.astro";
 
-const { bien_scholarship, memo_scholarship } = Astro.props;
+const { bien_scholarship, memo_scholarship, tuition_fee, slug } = Astro.props;
+
+console.log(slug, tuition_fee);
+
+const scholarshipPercentages = {
+  "mercadeo-nacional-e-internacional": 0.4335,
+  "ingenieria-de-sistemas-y-telecomunicaciones": 0.4138,
+  "ingenieria-en-seguridad-de-la-informacion": 0.4138,
+  "administracion-de-empresas": 0.4646,
+  "contaduria-publica": 0.4646,
+  psicologia: 0.5,
+  "ingenieria-logistica": 0.4138,
+  "ingenieria-en-analitica-de-datos": 0.4138,
+};
+
+const rawFee =
+  typeof tuition_fee === "string"
+    ? Number(tuition_fee.replace(/[^0-9.-]+/g, ""))
+    : Number(tuition_fee) || 0;
+
+const formatCurrency = (value) => {
+  return new Intl.NumberFormat("es-CO", {
+    style: "currency",
+    currency: "COP",
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
+  }).format(value);
+};
+
+const roundToThousand = (value) => Math.round(value / 1000) * 1000;
+
+const scholarshipValue = formatCurrency(
+  roundToThousand(rawFee * (scholarshipPercentages[slug] ?? 1)),
+);
+
+console.log(slug, scholarshipValue);
+
+const valueAt50Percent = formatCurrency(roundToThousand(rawFee * 0.5));
+const valueAt40Percent = formatCurrency(roundToThousand(rawFee * 0.6));
+const valueAt30Percent = formatCurrency(roundToThousand(rawFee * 0.7));
+
+const tuitionValue = formatCurrency(roundToThousand(tuition_fee));
+const normalizedSlug = String(slug).trim().toLowerCase();
+const isPsicologia = normalizedSlug === "psicologia";
 ---
 
 <div class="space-y-4">
   <div class="flex justify-center sm:justify-start items-center">
-    <h2 class="text-center sm:text-left text-umanizales-verde-titulos text-4xl md:text-3xl lg:text-5xl font-bold pr-4">
+    <h2
+      class="text-center sm:text-left text-umanizales-verde-titulos text-4xl md:text-3xl lg:text-5xl font-bold pr-4"
+    >
       Becas
     </h2>
 
@@ -20,60 +65,122 @@ const { bien_scholarship, memo_scholarship } = Astro.props;
     />
   </div>
 
-  <div class="p-5 lg:px-16 md:px-2 lg:py-5 md:py-2 rounded-2xl bg-umanizales-gris-claro leading-5">
+  <div
+    class="p-5 lg:px-16 md:px-2 lg:py-5 md:py-2 rounded-2xl bg-umanizales-gris-claro leading-5"
+  >
+    {
+      memo_scholarship && (
+        <>
+          <p class="text-justify md:leading-4 lg:leading-relaxed text-umanizales-verde-medio">
+            <strong class="text-2xl md:text-[18px] lg:text-3xl">
+              Becas MeMo
+            </strong>
+            <span class="md:text-[12px] lg:text-xl"> (Diurno)</span>
+          </p>
 
-    {memo_scholarship && (
-      <>
-        <p class="text-justify md:leading-4 lg:leading-relaxed text-umanizales-verde-medio">
-          <strong class="text-2xl md:text-[18px] lg:text-3xl">Becas MeMo</strong>
-          <span class="md:text-[12px] lg:text-xl"> (Diurno)</span>
+          <p class="mt-3 text-justify text-lg md:leading-4 lg:leading-relaxed">
+            <>
+              <strong class="md:text-[18px] lg:text-3xl text-umanizales-verde-titulos">
+                {valueAt50Percent}
+              </strong>
+              <br />
+            </>
+            <span class="md:text-[12px] lg:text-lg">
+              Para los que ocupen el puesto 1 al 5 por colegio en las pruebas
+              Saber 11.
+            </span>
+          </p>
+
+          <p class="mt-3 text-justify text-lg md:leading-4 lg:leading-relaxed">
+            <>
+              <strong class="md:text-[18px] lg:text-3xl text-umanizales-verde-titulos">
+                {valueAt40Percent}
+              </strong>
+              <br />
+            </>
+            <span class="md:text-[12px] lg:text-lg">
+              Para los que ocupen el puesto 6 al 15 por colegio en las pruebas
+              Saber 11.
+            </span>
+          </p>
+
+          <p class="mt-3 text-justify text-lg md:leading-4 lg:leading-relaxed">
+            <>
+              <strong class="md:text-[18px] lg:text-3xl text-umanizales-verde-titulos">
+                {valueAt30Percent}
+              </strong>
+              <br />
+            </>
+            <span class="md:text-[12px] lg:text-lg">
+              Para los que ocupen el puesto 16 en adelante, por colegio en las
+              pruebas.
+            </span>
+          </p>
+        </>
+      )
+    }
+
+    {
+      bien_scholarship && memo_scholarship && slug !== "psicologia" && (
+        <div class="border-t border-gray-400 my-6" />
+      )
+    }
+
+    {
+      bien_scholarship && (
+        <>
+          <p class="text-justify text-lg md:leading-4 lg:leading-relaxed text-umanizales-verde-medio">
+            <strong class="text-2xl md:text-[18px] lg:text-3xl">
+              Becas BIEN
+            </strong>
+            <span class="md:text-[12px] lg:text-xl"> (Nocturno)</span>
+          </p>
+
+          <p class="my-3 text-justify text-lg md:leading-4 lg:leading-relaxed">
+            <>
+              <strong class="md:text-[18px] lg:text-3xl text-umanizales-verde-titulos">
+                {scholarshipValue}
+              </strong>
+              <br />
+            </>
+            <span class="md:text-[12px] lg:text-lg">
+              Por semestre académico.
+            </span>
+          </p>
+        </>
+      )
+    }
+    {
+      isPsicologia && (
+        <>
+          <p class="text-justify text-lg md:leading-4 lg:leading-relaxed text-umanizales-verde-medio">
+            <strong class="text-2xl md:text-[18px] lg:text-3xl">
+              Valor de la matrícula
+            </strong>
+            <span class="md:text-[12px] lg:text-xl"> (Diurno)</span>
+          </p>
+
+          <p class="my-3 text-justify text-lg md:leading-4 lg:leading-relaxed">
+            <>
+              <strong class="md:text-[18px] lg:text-3xl text-umanizales-verde-titulos">
+                {tuitionValue}
+              </strong>
+              <br />
+            </>
+            <span class="md:text-[12px] lg:text-lg">
+              Por semestre académico.
+            </span>
+          </p>
+        </>
+      )
+    }
+
+    {
+      !bien_scholarship && !memo_scholarship && (
+        <p class="text-center text-lg text-gray-600 italic">
+          No hay becas disponibles actualmente.
         </p>
-
-        <p class="mt-3 text-justify text-lg md:leading-4 lg:leading-relaxed">
-          <strong class="md:text-[18px] lg:text-3xl text-umanizales-verde-titulos">$4.306.000</strong><br />
-          <span class="md:text-[12px] lg:text-lg">
-            Para los que ocupen el puesto 1 al 5 por colegio en las pruebas Saber 11.
-          </span>
-        </p>
-
-        <p class="mt-3 text-justify text-lg md:leading-4 lg:leading-relaxed">
-          <strong class="md:text-[18px] lg:text-3xl text-umanizales-verde-titulos">$5.167.000</strong><br />
-          <span class="md:text-[12px] lg:text-lg">
-            Para los que ocupen el puesto 6 al 15 por colegio en las pruebas Saber 11.
-          </span>
-        </p>
-
-        <p class="mt-3 text-justify text-lg md:leading-4 lg:leading-relaxed">
-          <strong class="md:text-[18px] lg:text-3xl text-umanizales-verde-titulos">$6.028.000</strong><br />
-          <span class="md:text-[12px] lg:text-lg">
-            Para los que ocupen el puesto 16 en adelante, por colegio en las pruebas.
-          </span>
-        </p>
-      </>
-    )}
-
-    {(bien_scholarship && memo_scholarship) && (
-      <div class="border-t border-gray-400 my-6"></div>
-    )}
-
-    {bien_scholarship && (
-      <>
-        <p class="text-justify text-lg md:leading-4 lg:leading-relaxed text-umanizales-verde-medio">
-          <strong class="text-2xl md:text-[18px] lg:text-3xl">Becas BIEN</strong>
-          <span class="md:text-[12px] lg:text-xl"> (Nocturno)</span>
-        </p>
-
-        <p class="my-3 text-justify text-lg md:leading-4 lg:leading-relaxed">
-          <strong class="md:text-[18px] lg:text-3xl text-umanizales-verde-titulos">$4.306.000</strong><br />
-          <span class="md:text-[12px] lg:text-lg">Por semestre académico.</span>
-        </p>
-      </>
-    )}
-
-    {!bien_scholarship && !memo_scholarship && (
-      <p class="text-center text-lg text-gray-600 italic">
-        No hay becas disponibles actualmente.
-      </p>
-    )}
+      )
+    }
   </div>
 </div>

@@ -16,6 +16,7 @@ console.log(theme);
         status === 200 && data?.length
             ? data.map(
                   ({
+                      slug,
                       modality,
                       level_training,
                       campus_location,
@@ -51,15 +52,33 @@ console.log(theme);
                                 {/* </div> */}
                                 <div class="p-3 md:p-2 lg:p-5 lg:px-16 py-2 lg:text-lg md:text-[12px]">
                                     <div x-show="activeTab === 'new-students'" class="space-y-3">
-                                        {degree_obtained &&
-                                            <div class="flex items-center space-x-4">
-                                            <Icon class="text-umanizales-verde-titulos w-8 h-8 md:w-6 md:h-6 lg:w-12 lg:h-12" name="shared/title" />
-                                                <div class="flex-1 md:leading-3 lg:leading-5">
-                                                <p class="font-bold text-umanizales-verde-titulos">Título otorgado</p>
-                                                <p class="text-black">{degree_obtained}</p>
+                                        {degree_obtained && (
+                                            degree_obtained.includes('/') ? (
+                                                <div class="space-y-2">
+                                                    <div class="flex items-center space-x-4">
+                                                        <Icon class="text-umanizales-verde-titulos w-8 h-8 md:w-6 md:h-6 lg:w-12 lg:h-12" name="shared/degree-obtained-man" />
+                                                        <div class="flex-1 md:leading-3 lg:leading-5">
+                                                            <p class="font-bold text-umanizales-verde-titulos">Título otorgado</p>
+                                                            <p class="text-black">{degree_obtained.split('/')[1].trim()}</p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="flex items-center space-x-4">
+                                                        <Icon class="text-umanizales-verde-titulos w-8 h-8 md:w-6 md:h-6 lg:w-12 lg:h-12" name="shared/degree-obtained-women" />
+                                                        <div class="flex-1 md:leading-3 lg:leading-5">
+                                                            <p class="text-black">{degree_obtained.split('/')[0].trim()}</p>
+                                                        </div>
+                                                    </div>
                                                 </div>
-                                            </div>
-                                        }
+                                            ) : (
+                                                <div class="flex items-center space-x-4">
+                                                    <Icon class="text-umanizales-verde-titulos w-8 h-8 md:w-6 md:h-6 lg:w-12 lg:h-12" name="shared/title" />
+                                                    <div class="flex-1 md:leading-3 lg:leading-5">
+                                                        <p class="font-bold text-umanizales-verde-titulos">Título otorgado</p>
+                                                        <p class="text-black">{degree_obtained}</p>
+                                                    </div>
+                                                </div>
+                                            )
+                                        )}
                                         {academic_periods &&
                                             <hr class="border-gray-600">
                                             <div class="flex items-center space-x-4">
@@ -130,6 +149,8 @@ console.log(theme);
                                 <Scholarships
                                     bien_scholarship={bien_scholarship}
                                     memo_scholarship={memo_scholarship}
+                                    tuition_fee={tuition_fee}
+                                    slug={slug}
                                 />
                                 ) : (
                                 <Tax
